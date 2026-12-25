@@ -81,84 +81,21 @@ trace.addEventListener("change", toggleTrace);
 figure.querySelector(".trace-bar").hidden = false;
 resolveExample();
 
-// Preserve direct links to the detailed theory and individual benchmarks.
+swap.disabled = false;
+toggleTrace();
+
+// Honor existing bookmarks as well as links into the collapsed derivation.
 function revealSection() {
+  if (location.hash === "#results") {
+    location.replace("#evaluation");
+    return;
+  }
   const target = document.getElementById(location.hash.slice(1));
-  const section = target?.closest("details");
-  if (section) {
-    section.open = true;
+  const derivation = document.querySelector("#derivation");
+  if (derivation.contains(target)) {
+    derivation.open = true;
     target.scrollIntoView();
   }
 }
-document.querySelector('a[href="#results"]').addEventListener("click", () => {
-  document.querySelector("#results").open = true;
-});
 window.addEventListener("hashchange", revealSection);
-
-const { models, mpa, attacks } = studyScores;
-const dataset = document.querySelector("#dataset");
-const first = document.querySelector("#first");
-const second = document.querySelector("#second");
-const comparison = document.querySelector("#comparison");
-
-function cell(row, text, header = false) {
-  const element = document.createElement(header ? "th" : "td");
-  if (header) element.scope = "row";
-  element.textContent = text;
-  row.append(element);
-  return element;
-}
-
-function draw() {
-  const scores = Object.values(mpa)[dataset.selectedIndex];
-  comparison.caption.textContent = `${dataset.value} accuracy for ${first.value} and ${second.value}`;
-  const body = comparison.tBodies[0];
-  body.replaceChildren();
-  models.forEach((model, index) => {
-    const row = body.insertRow();
-    cell(row, model, true);
-    const bars = cell(row, "");
-    bars.setAttribute("aria-hidden", "true");
-    for (const method of [first, second]) {
-      const value = scores[method.value][index];
-      const bar = document.createElement("i");
-      bar.style.width = value + "%";
-      bars.append(bar);
-      cell(row, value.toFixed(1) + "%").className = method === first ? "left" : "right";
-    }
-  });
-}
-
-for (const select of [first, second]) {
-  Object.keys(Object.values(mpa)[0]).forEach(name => select.add(new Option(name)));
-  select.value = select === first ? "PU-One" : "PU-Two";
-}
-for (const select of [dataset, first, second]) select.addEventListener("change", draw);
-draw();
-
-const agentTable = document.querySelector("#attacks");
-let currentModel;
-for (const [model, attack, before, after] of attacks) {
-  if (model !== currentModel) {
-    currentModel = model;
-    const header = cell(agentTable.tBodies[0].insertRow(), model, true);
-    header.colSpan = 3;
-    header.className = "group";
-    header.scope = "rowgroup";
-  }
-  const row = agentTable.tBodies[0].insertRow();
-  cell(row, attack, true);
-  before.forEach((value, index) => {
-    const point = cell(row, value + " → ");
-    const guarded = document.createElement("b");
-    guarded.textContent = after[index];
-    point.append(guarded);
-  });
-}
-
-// Keep the controls inactive until their data and handlers are ready.
-for (const control of document.querySelectorAll("#swap, .filters select")) {
-  control.disabled = false;
-}
-toggleTrace();
 revealSection();

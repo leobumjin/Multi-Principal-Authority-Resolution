@@ -1,4 +1,4 @@
-"""Build the small, self-contained study samples and figures for GitHub Pages."""
+"""Rebuild the offline regression fixtures from the former project page."""
 
 import csv
 import json
@@ -8,7 +8,7 @@ from dataset import CONFIGS, load_rows, resolve
 from mpa_guard.utils.authority_data import get_multi_principal
 
 REFERENCE = Path(__file__).with_name("reference")
-ASSETS = Path(__file__).resolve().parents[2] / "docs" / "assets"
+ASSETS = Path(__file__).resolve().parent / "tests" / "fixtures"
 
 
 def samples(config):

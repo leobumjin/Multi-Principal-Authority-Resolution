@@ -162,6 +162,7 @@ software and provider revisions can affect the resulting scores.
 [Source versions](source_versions.json) records the original implementation
 revisions. The [MPAGuard package](mpa_guard/) retains its
 [Apache 2.0 license](mpa_guard/LICENSE). The entry points in this release
-use repository-relative paths and the frozen paper inputs. To rebuild the
-small [project page](../../docs/) data files from the checked inputs and
-reference tables, run `python3 export_site.py`.
+use repository-relative paths and the frozen paper inputs. The archived
+examples and scores in [tests/fixtures](tests/fixtures/) support offline
+regression checks. Run `python3 export_site.py` to regenerate them from the
+checked inputs and reference tables.

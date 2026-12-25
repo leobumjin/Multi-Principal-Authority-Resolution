@@ -111,9 +111,7 @@
 .conditions { display: grid; grid-column: 1 / -1; grid-template-columns: .93fr 1.05fr 1.02fr; color: var(--ink) }
 .conditions > div { padding-inline: 12px }
 .conditions > div + div { border-left: 1px solid #c4d9d1 }
-#framework figcaption { margin-top: 10px }
-figcaption a + a { margin-left: 8px }
-.figure-links { float: right; line-height: 2.4 }
+.figure-download { float: right; font-size: 15px; line-height: 36px }
 #derivation summary { cursor: pointer; color: var(--wine); font: 500 16px/36px system-ui, sans-serif; width: fit-content }
 #derivation summary:hover { text-decoration: underline; text-underline-offset: 4px }
 #derivation > p { clear: both; max-width: 910px; margin: 12px 0; font-size: 15px }
@@ -288,9 +286,7 @@ figcaption a + a { margin-left: 8px }
   .conditions h4 { min-width: 40px; color: var(--green) }
   .conditions h4 span { display: none }
   #framework .conditions p { font-size: 13px; line-height: 1.35 }
-  .figure-links { font-size: 13px; gap: 12px }
-  #derivation summary { font-size: 14px }
-  figcaption a + a { display: block; margin: 3px 0 0 }
+  .figure-download, #derivation summary { font-size: 14px }
   .trace-bar { justify-content: start }
   .lane { padding: 0 9px 10px }
   .lane h3 { margin-inline: -9px }
@@ -303,7 +299,6 @@ figcaption a + a { margin-left: 8px }
   .theorem .formula { font-size: clamp(15px, 4.7vw, 19px); word-spacing: normal }
 }
 @media (max-width: 380px) {
-  .figure-links { float: none }
   #ranking small, #people span { font-size: 12px }
 }
 @media (max-width: 355px) {

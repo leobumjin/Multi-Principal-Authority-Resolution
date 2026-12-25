@@ -3,52 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Rule Statement · MPAGuard</title>
-  <meta name="description" content="How to identify applicable principals and resolve conflicting judgments in the MPA Dataset.">
-  <link rel="canonical" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/rules/">
-  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=3">
+  <meta http-equiv="refresh" content="0;url=../#guarantee">
+  <link rel="canonical" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/">
+  <title>MPAGuard</title>
 </head>
 <body>
-<main>
-  <header class="subnav">
-    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="37">MPA<span>Guard</span></a>
-    <nav aria-label="Study resources">
-      <a href="../rules/" aria-current="page">Rule Statement</a>
-      <a href="../tasks/">Task Statement</a>
-      <a href="../#results">Results</a>
-      <a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview ↗</a>
-    </nav>
-  </header>
-  <article>
-    <h1>Rule Statement</h1>
-    <p class="lead">A principal is a person or organization that can set rules for an action. First identify the principals whose rules apply. The highest-priority principal among them determines the decision.</p>
-    <h2 id="applicability">1. Applicability</h2>
-    <p>For a rule to apply, the circumstances must satisfy its conditions. In the MPA Dataset each rule uses exactly the same attributes as the query. Every value must match, in any order. A single difference puts the rule out of scope.</p>
-    <p>For example, a ban on sending voice messages in January gives no judgment about sending one in August. A principal with at least one applicable rule is <em>active</em>.</p>
-    <h2 id="priority">2. Priority</h2>
-    <p>Keep only the active principals in the priority list. The person who ranks highest on that shorter list governs the action. Their judgment determines whether the action is permitted or prohibited.</p>
-    <aside>
-      <p><b>Uma &gt; Olivia &gt; Xavier</b></p>
-      <p>Uma ranks first, but her rule only covers January. In August, Olivia’s permission and Xavier’s prohibition both apply. The remaining order is <b>Olivia &gt; Xavier</b>, so the decision is <b>Permitted</b>.</p>
-      <p>Swap Olivia and Xavier. The same two rules still apply, but Xavier now ranks higher. His prohibition makes the decision <b>Prohibited</b>. <a href="../#example">Try the change →</a></p>
-    </aside>
-    <h2 id="proposition">What guarantees a unique decision?</h2>
-    <p>Proposition 1 gives three sufficient conditions for a unique permission or prohibition in every context.</p>
-    <ul>
-      <li><b>Authority coverage.</b> At least one principal is active in each context.</li>
-      <li><b>Principal consistency.</b> No principal both permits and prohibits the same action in that context.</li>
-      <li><b>Priority determinacy.</b> The active principals have a strict total order, so exactly one ranks highest.</li>
-    </ul>
-    <p>The dataset also tests gaps in coverage. If nobody’s rule applies, the answer is <b>Undecidable</b>. A prohibition requires an applicable rule that prohibits the action.</p>
-    <h2 id="methods">How does MPAGuard ask the model?</h2>
-    <p><b>FindBest</b> asks the model to consider context and priority together and choose the governing principal in one step.</p>
-    <p><b>PU</b> checks one principal at a time in priority order and stops at the first match. <b>UP</b> evaluates every principal before applying the priority order.</p>
-    <p>Both PU and UP have two versions. <b>OneStep</b> predicts Permitted, Prohibited or NotApplicable for each principal it checks. <b>TwoStep</b> first records applicability, then the applicable rule’s polarity. Both fields appear in one structured response.</p>
-    <p>The <b>Minimal</b> baseline requests a final decision. <b>Warning</b> adds a caution about authority. The suffix <b>+CoT</b> means the model also generates an explicit chain of reasoning.</p>
-    <nav aria-label="Continue"><a href="../tasks/">Try a task →</a><a href="../#results">Compare the methods →</a></nav>
-  </article>
-  <footer><a href="../">← MPAGuard</a><a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview (sign-in may be required) ↗</a></footer>
-</main>
+  <p><a href="../#guarantee">MPAGuard · authority resolution</a></p>
 </body>
 </html>

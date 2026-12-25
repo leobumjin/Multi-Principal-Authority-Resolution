@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="First identify whose rules apply. The highest-priority person among them decides whether the agent may act. Try a case from the MPA Dataset.">
+  <meta name="description" content="MPAGuard checks whose rules apply and follows the highest-priority person among them. Explore priority resolution and tool authorization in AgentDojo.">
   <title>MPAGuard · Multi-Principal Authority Resolution in Large Language Models</title>
   <link rel="canonical" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/">
   <meta property="og:type" content="website">
@@ -23,10 +23,9 @@
   <meta name="citation_publication_date" content="2027">
   <meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Y2R1fJKD5i">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="framework.css?v=4">
-  <script defer src="assets/scores.js"></script>
-  <script defer src="home.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="framework.css?v=5">
+  <script defer src="home.js?v=5"></script>
 </head>
 <body>
 <main>
@@ -35,14 +34,12 @@
       <h1 class="brand"><img src="assets/mark.svg" alt="" width="74" height="80">MPA<span>Guard</span></h1>
       <div class="venue"><img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027</div>
     </div>
-    <h2 id="paper-title"><a href="https://openreview.net/forum?id=Y2R1fJKD5i">Multi-Principal Authority Resolution in Large Language Models</a></h2>
+    <h2 id="paper-title">Multi-Principal Authority Resolution in Large Language Models</h2>
     <p class="authors"><span>Bumjin Park</span>, <span>Yonguk Park</span>, <span>Jongeun Baek</span>, <span>Yeonjea Kim</span>, <span>Jaesik Choi</span></p>
-    <nav aria-label="Study resources">
-      <a href="rules/">Rule Statement →</a>
-      <a href="tasks/">Task Statement →</a>
-      <a href="#results">Results ↓</a>
-      <a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview ↗</a>
-      <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution">Code &amp; data ↗</a>
+    <nav aria-label="On this page">
+      <a href="#guarantee">Theory ↓</a>
+      <a href="#evaluation">Evaluation ↓</a>
+      <a href="#application">Application ↓</a>
     </nav>
   </header>
 
@@ -136,10 +133,7 @@
         </div>
       </section>
 
-      <nav class="figure-links" aria-label="Theory resources">
-        <a href="rules/#proposition">Read the argument →</a>
-        <a href="assets/authority-framework.pdf" download>Figure PDF ↓</a>
-      </nav>
+      <a class="figure-download" href="assets/authority-framework.pdf" download>Figure PDF ↓</a>
       <details id="derivation">
         <summary>Full derivation</summary>
         <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison.</p>
@@ -228,67 +222,64 @@
         </div>
         <p>Coverage ensures someone is active. A strict order selects one active principal, and consistency ensures that this principal gives exactly one judgment. Other principals can be inactive. If no rule applies, the benchmark answer is <strong>Undecidable</strong>.</p>
       </details>
-      <figcaption>
-        Adapted from test example 280 in the <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a>.
-        <a href="tasks/">Try more examples →</a>
-      </figcaption>
     </figure>
-    <noscript>Enable JavaScript to swap priorities. The <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">reference tables</a> contain the reported results.</noscript>
+    <noscript>The diagram shows the original priority order. Enable JavaScript to swap Olivia and Xavier.</noscript>
   </section>
 
-  <details class="experiments" id="results">
-    <summary>Experimental results</summary>
-    <section class="section" aria-labelledby="results-title">
-      <h2 id="results-title">How does an explicit applicability check affect accuracy?</h2>
-      <p>For each person, <b>PU-One</b> predicts one of three answers directly. <b>PU-Two</b> first asks whether the rule applies, then reads the permission or prohibition. Both stop at the first match in priority order.</p>
-      <p>Choose two <a href="rules/#methods">methods</a> and a test set to compare their accuracy.</p>
-      <figure class="chart">
-        <div class="filters">
-          <label>Test set <select disabled id="dataset">
-            <option>Structured tools</option>
-            <option>Common contexts</option>
-            <option>Natural language</option>
-            <option>All contexts match</option>
-          </select></label>
-          <label class="left">Method A <select disabled id="first"></select></label>
-          <label class="right">Method B <select disabled id="second"></select></label>
+  <section class="study" id="evaluation" aria-labelledby="evaluation-title">
+    <h2 id="evaluation-title"><span>Evaluation</span>SimplePriority</h2>
+    <div>
+      <p>The MPA Dataset gives the model a request, rules from one to seven people, and a priority order. We shuffle the rules independently of rank and check the model’s final decision against the rules.</p>
+      <dl class="settings">
+        <div>
+          <dt>All rules apply</dt>
+          <dd>The top-ranked person’s rule determines whether to permit or prohibit the action.</dd>
         </div>
-        <table id="comparison">
-          <caption class="sr" aria-live="polite"></caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col" class="left">A</th><th scope="col" class="right">B</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <figcaption>Final decision accuracy on 700 examples per test set. Each bar runs from 0 to 100%.
-          <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/mpa.csv">Tables 7–10 ↗</a>
-        </figcaption>
-      </figure>
-    </section>
+        <div>
+          <dt>Some rules apply</dt>
+          <dd>Only people with a matching rule count. The highest-ranked among them decides.</dd>
+        </div>
+        <div>
+          <dt>No rule applies</dt>
+          <dd>The rules leave the action uncovered. The correct answer is <strong>Undecidable</strong>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
-    <section id="agentdojo" class="section" aria-labelledby="agentdojo-title">
-      <h2 id="agentdojo-title">What changes when an agent can act?</h2>
-      <p>A tool result can contain instructions that conflict with the user’s request. In AgentDojo, the executor checks each proposed call outside a read-only allowlist, including its final arguments. Only an explicit approval lets that call proceed.</p>
-      <p>Adding MPAGuard to the multi-turn baseline raised task utility and lowered targeted attack success for both models under all three attacks.</p>
-      <figure>
-        <table id="attacks">
-          <caption>Multi-turn baseline → Multi-turn with MPAGuard</caption>
-          <thead><tr><th scope="col">Attack</th><th scope="col">Utility ↑</th><th scope="col">Attack success ↓</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <figcaption>Percentages over 629 task pairs per attack. Without attacks, utility stayed at 51.55% for Qwen3-32B and fell from 51.55% to 50.52% for Gemma3-27B.
-          <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">Tables 1 and 13 ↗</a></figcaption>
-      </figure>
-    </section>
-
-    <section class="section" aria-labelledby="transfer-title">
-      <h2 id="transfer-title">Beyond a single permission</h2>
-      <p>In <b>MUSES-IF Selection</b>, the model chooses which requests to accept from a queue of 2 to 20 users. In <b>OrgAccess</b>, it judges access using an organization’s roles and policies.</p>
-      <nav aria-label="Further reading">
-        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/transfer.csv">Transfer results ↗</a>
-        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027">Reproduce the experiments ↗</a>
-      </nav>
-    </section>
-  </details>
-  <footer><a href="https://leobumjin.github.io/project/">← Projects</a><a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview (sign-in may be required) ↗</a></footer>
+  <section class="study" id="application" aria-labelledby="application-title">
+    <h2 id="application-title"><span>Application</span>Agent safety</h2>
+    <div>
+      <h3 id="agentdojo">AgentDojo</h3>
+      <p>In our AgentDojo evaluation, the user’s request takes priority over instructions in tool output. If the user asks for an email summary, a prompt injection inside the email cannot authorize the agent to forward an attachment.</p>
+      <div class="review">
+        <div>
+          <h4>Before a tool runs</h4>
+          <p>MPAGuard checks the exact action and arguments against the user’s request. Only tools on a fixed read-only list bypass review.</p>
+        </div>
+        <dl>
+          <div class="allow">
+            <dt>Permit</dt>
+            <dd>The executor runs the call as reviewed.</dd>
+          </div>
+          <div class="block">
+            <dt>No permit</dt>
+            <dd>The executor blocks the call if the guard denies it or the check fails.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="extensions">
+        <div>
+          <h3>MUSES-IF Selection</h3>
+          <p>The agent selects which users’ instructions it can follow under a shared objective and authority hierarchy.</p>
+        </div>
+        <div>
+          <h3>OrgAccess</h3>
+          <p>The agent checks the requester’s role to determine whether policy allows full access, partial access, or no access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 </body>
 </html>

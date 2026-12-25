@@ -40,9 +40,10 @@ In a month no rule covers, the answer is **Undecidable**.
 
 MPAGuard separates two questions. **Applicability** asks whose rules cover
 the proposed action. **Polarity** asks whether the governing principal
-permits or prohibits it. The [rule statement](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/rules/)
-explains when the decision is unique. The [task statement](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/tasks/)
-lets you try examples from all four MPA configurations.
+permits or prohibits it. The project page explains the
+[conditions for a unique decision](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#guarantee),
+[SimplePriority evaluation](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#evaluation)
+and [agent safety applications](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#application).
 
 ## Try the benchmark
 

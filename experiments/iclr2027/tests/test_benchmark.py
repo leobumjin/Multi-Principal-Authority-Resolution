@@ -16,7 +16,7 @@ def test_all_inputs():
     dataset.verify()
 
 
-def test_site_uses_published_tables_and_test_examples():
+def test_archived_exports_match_published_tables_and_test_examples():
     cases = {config: export_site.samples(config) for config in dataset.CONFIGS}
     assert (export_site.ASSETS / "cases.js").read_text() == export_site.script("studyCases", cases)
     scores = export_site.figures()
