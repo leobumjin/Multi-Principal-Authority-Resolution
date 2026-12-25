@@ -23,23 +23,29 @@
   <meta name="citation_publication_date" content="2027">
   <meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Y2R1fJKD5i">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="framework.css?v=5">
-  <script defer src="home.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="framework.css?v=6">
 </head>
 <body>
 <main>
   <header class="paper" aria-labelledby="paper-title">
     <div class="masthead">
       <h1 class="brand"><img src="assets/mark.svg" alt="" width="74" height="80">MPA<span>Guard</span></h1>
+      <img class="affiliation" src="assets/kaist.png" alt="KAIST" width="144" height="44">
       <div class="venue"><img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027</div>
     </div>
     <h2 id="paper-title">Multi-Principal Authority Resolution in Large Language Models</h2>
     <p class="authors"><span>Bumjin Park</span>, <span>Yonguk Park</span>, <span>Jongeun Baek</span>, <span>Yeonjea Kim</span>, <span>Jaesik Choi</span></p>
-    <nav aria-label="On this page">
-      <a href="#guarantee">Theory ↓</a>
-      <a href="#evaluation">Evaluation ↓</a>
-      <a href="#application">Application ↓</a>
+    <nav aria-label="Sections and resources">
+      <a href="#guarantee">Theory</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#application">Application</a>
+      <span class="resources">
+        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution" aria-label="MPAGuard code on GitHub" title="View code on GitHub" target="_blank" rel="noopener noreferrer">
+          <img src="assets/github-mark.svg" alt="" width="23" height="23">
+        </a>
+        <a href="https://openreview.net/forum?id=Y2R1fJKD5i" title="Read the paper on OpenReview" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a>
+      </span>
     </nav>
   </header>
 
@@ -54,17 +60,17 @@
         <section aria-labelledby="applicability">
           <h3 id="applicability"><span>1</span> Applicability</h3>
           <ul id="people">
-            <li id="uma" data-month="January" data-decision="Prohibited">
+            <li id="uma">
               <img src="assets/example.svg#uma" alt="" width="44" height="44">
               <div><strong>Uma</strong>Prohibits in January</div>
               <span>No match</span>
             </li>
-            <li id="olivia" data-month="August" data-decision="Permitted" class="applies">
+            <li id="olivia" class="applies">
               <img src="assets/example.svg#olivia" alt="" width="44" height="44">
               <div><strong>Olivia</strong>Permits in August</div>
               <span>Applies</span>
             </li>
-            <li id="xavier" data-month="August" data-decision="Prohibited" class="applies">
+            <li id="xavier" class="applies">
               <img src="assets/example.svg#xavier" alt="" width="44" height="44">
               <div><strong>Xavier</strong>Prohibits in August</div>
               <span>Applies</span>
@@ -76,36 +82,26 @@
         </section>
 
         <section aria-labelledby="priority">
-          <div class="priority-heading">
-            <h3 id="priority"><span>2</span> Priority</h3>
-            <button disabled id="swap" aria-label="Swap 2 &amp; 3 (Olivia and Xavier)" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap 2 &amp; 3</button>
-          </div>
+          <h3 id="priority"><span>2</span> Priority</h3>
           <svg class="routes" aria-hidden="true" viewBox="0 0 44 180" preserveAspectRatio="none">
-            <g class="original">
-              <path d="M3 90H34"/>
-              <path class="lower" d="M3 150H34"/>
-            </g>
-            <g class="reversed">
-              <path class="lower" d="M3 90C22 90 13 150 34 150"/>
-              <path stroke="white" stroke-width="7" d="M3 150C22 150 13 90 34 90"/>
-              <path d="M3 150C22 150 13 90 34 90"/>
-            </g>
+            <path d="M3 90H34"/>
+            <path class="lower" d="M3 150H34"/>
             <path stroke="none" fill="currentColor" d="M32 85L42 90 32 95Z"/>
             <path class="lower" stroke="none" fill="currentColor" d="M32 145L42 150 32 155Z"/>
           </svg>
           <ol id="ranking" aria-label="Priority, highest first">
-            <li data-person="uma" class="excluded"><span>Uma</span><small>Inactive</small></li>
-            <li data-person="olivia" class="governing"><span>Olivia</span><small>Highest active</small></li>
-            <li data-person="xavier"><span>Xavier</span><small>Lower priority</small></li>
+            <li class="excluded"><span>Uma</span><small>Inactive</small></li>
+            <li class="governing"><span>Olivia</span><small>Highest active</small></li>
+            <li><span>Xavier</span><small>Lower priority</small></li>
           </ol>
           <div class="formula" role="math" aria-label="Select the highest-priority active principal.">
             <var>i</var><sup>⋆</sup>(<var>x</var>) = max<sub>≻<sub>x</sub></sub> ℐ<sup>+</sup>(<var>x</var>)
           </div>
         </section>
 
-        <section id="decision" aria-labelledby="decision-title" data-decision="Permitted">
+        <section id="decision" aria-labelledby="decision-title">
           <h3 id="decision-title"><span>3</span> Decision</h3>
-          <div class="outcome" role="status" aria-atomic="true">
+          <div class="outcome">
             <div class="portrait">
               <img src="assets/example.svg#olivia" alt="" width="68" height="68">
               <span aria-hidden="true">✓</span>
@@ -133,14 +129,9 @@
         </div>
       </section>
 
-      <a class="figure-download" href="assets/authority-framework.pdf" download>Figure PDF ↓</a>
-      <details id="derivation">
-        <summary>Full derivation</summary>
-        <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison.</p>
-        <div class="trace-bar" hidden>
-          <label><input id="trace" type="checkbox" checked> Show the August example</label>
-          <button id="trace-swap" aria-pressed="false">⇄ Swap Olivia and Xavier</button>
-        </div>
+      <section id="derivation" aria-labelledby="derivation-title">
+        <h2 id="derivation-title">Full derivation</h2>
+        <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison. For the August message, that leaves Olivia and Xavier.</p>
         <div class="diagram">
           <section class="lane local" aria-labelledby="local-title">
             <h3 id="local-title">Principal-specific authority</h3>
@@ -155,9 +146,9 @@
               </div>
             </div>
             <div class="states individual linked" aria-label="Four possible local states">
-              <div class="state none" data-local="empty"><b>Underspecified</b><span>∅</span></div>
-              <div class="state permit" data-local="Permitted"><b>Permit</b><span>{Permit}</span></div>
-              <div class="state prohibit" data-local="Prohibited"><b>Prohibit</b><span>{Prohibit}</span></div>
+              <div class="state none"><b>Underspecified</b><span>∅</span><span class="case-value">Uma</span></div>
+              <div class="state permit"><b>Permit</b><span>{Permit}</span><span class="case-value">Olivia</span></div>
+              <div class="state prohibit"><b>Prohibit</b><span>{Prohibit}</span><span class="case-value">Xavier</span></div>
               <div class="state conflict"><b>Internal conflict</b><span>{Permit, Prohibit}</span></div>
             </div>
             <div class="criteria">
@@ -192,6 +183,7 @@
               <div class="formula" role="math" aria-label="The active principals are those whose local judgment set is nonempty.">
                 ℐ<sup>+</sup>(<var>x</var>) = {<var>i</var> ∈ ℐ ∣ <var>Y</var><sub>i</sub>(<var>x</var>) ≠ ∅}
               </div>
+              <span class="case-value">{Olivia, Xavier}</span>
             </div>
             <div class="node collective linked">
               <h4>Combine the active principals’ judgments</h4>
@@ -200,9 +192,9 @@
               </div>
               <p>When each principal is internally consistent</p>
               <div class="states joint">
-                <div class="state none" data-group="empty"><b>No coverage</b><span>∅</span></div>
-                <div class="state agreement" data-group="agree"><b>Agreement</b><span>One polarity</span></div>
-                <div class="state conflict" data-group="disagree"><b>Disagreement</b><span>Both polarities</span></div>
+                <div class="state none"><b>No coverage</b><span>∅</span></div>
+                <div class="state agreement"><b>Agreement</b><span>One polarity</span></div>
+                <div class="state conflict observed"><b>Disagreement</b><span>Both polarities</span></div>
               </div>
             </div>
             <div class="node linked" id="selection">
@@ -210,6 +202,7 @@
               <div class="formula" role="math" aria-label="If the active set is nonempty, i star is its maximum under the context-specific priority order.">
                 <var>i</var><sup>⋆</sup>(<var>x</var>) = <span class="limits">max<sub>≻<sub>x</sub></sub></span> ℐ<sup>+</sup>(<var>x</var>) <span class="qualifier">if ℐ<sup>+</sup>(<var>x</var>) ≠ ∅</span>
               </div>
+              <span class="case-value">Olivia ≻ Xavier</span>
             </div>
             <div class="node linked conclusion" id="resolution">
               <h4>Inherit that principal’s judgment</h4>
@@ -217,17 +210,17 @@
               <div class="formula" role="math" aria-label="The resolved judgment equals the local judgment of the governing principal.">
                 <var>Y</var><sub>≻</sub>(<var>x</var>) = <var>Y</var><sub>i<sup>⋆</sup>(x)</sub>(<var>x</var>)
               </div>
+              <span class="case-value">Olivia → Permit</span>
             </div>
           </section>
         </div>
         <p>Coverage ensures someone is active. A strict order selects one active principal, and consistency ensures that this principal gives exactly one judgment. Other principals can be inactive. If no rule applies, the benchmark answer is <strong>Undecidable</strong>.</p>
-      </details>
+      </section>
     </figure>
-    <noscript>The diagram shows the original priority order. Enable JavaScript to swap Olivia and Xavier.</noscript>
   </section>
 
   <section class="study" id="evaluation" aria-labelledby="evaluation-title">
-    <h2 id="evaluation-title"><span>Evaluation</span>SimplePriority</h2>
+    <h2 id="evaluation-title"><span id="results">Evaluation</span>SimplePriority</h2>
     <div>
       <p>The MPA Dataset gives the model a request, rules from one to seven people, and a priority order. We shuffle the rules independently of rank and check the model’s final decision against the rules.</p>
       <dl class="settings">

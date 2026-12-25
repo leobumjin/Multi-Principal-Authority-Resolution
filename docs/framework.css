@@ -1,23 +1,10 @@
 /* The three stages and their formal definitions share one figure. */
-.trace-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
 #guarantee { border-top: 1px solid var(--line); padding: 22px 0 }
 #guarantee h2 { font-size: clamp(23px, 2.7vw, 28px) }
 .scenario { text-align: center }
 .scenario .lead { margin: 4px 0 0; font-size: 16px }
 .scenario strong { color: var(--ink); font-weight: 600 }
 #month { color: var(--wine) }
-#swap, #trace-swap { color: var(--wine); background: none; font-size: 14px; font-weight: 500 }
-.priority-heading { display: flex; align-items: center; justify-content: space-evenly; gap: 4px }
-#swap { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; color: var(--accent); border-color: var(--edge); background: white; font-size: 13px }
-#swap:hover { border-color: var(--accent) }
-#swap span { font-size: 19px; line-height: 1 }
-#swap[aria-pressed=true] span { transform: rotateY(180deg) }
 #framework { --gap: 42px; margin-top: 16px }
 #framework p { margin: 0; font-size: 14px; line-height: 1.45 }
 #framework h4 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 600 }
@@ -48,7 +35,7 @@
   background: var(--accent);
   clip-path: polygon(0 43%, calc(100% - 9px) 43%, calc(100% - 9px) 4%, 100% 50%, calc(100% - 9px) 96%, calc(100% - 9px) 57%, 0 57%);
 }
-/* Trace the two matching rules to their actual ranks, including after a swap. */
+/* Only the two active principals advance to priority resolution. */
 .routes {
   grid-row: 2 / 3;
   position: absolute;
@@ -60,8 +47,6 @@
   stroke-width: 2;
 }
 .routes .lower { opacity: .5 }
-.routes .reversed, .priority-heading:has([aria-pressed=true]) + .routes .original { display: none }
-.priority-heading:has([aria-pressed=true]) + .routes .reversed { display: inline }
 @media (min-width: 881px) {
   .steps > section:nth-child(2)::before { display: none }
   #decision::before { grid-row: 2 / 3 }
@@ -87,7 +72,6 @@
 #ranking .governing { background: var(--tint); margin-inline: -14px; padding-inline: 14px }
 #ranking .governing span { font-weight: bold; color: var(--accent) }
 #decision { --accent: var(--green) }
-#decision[data-decision="Prohibited"] { --accent: var(--wine) }
 .outcome { display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center; text-align: center; padding: 10px 15px }
 .portrait { position: relative }
 .portrait span { position: absolute; right: -4px; bottom: 0; background: var(--accent); color: white; border: 2px solid white; border-radius: 50%; width: 26px; font: 600 16px/22px system-ui, sans-serif }
@@ -111,10 +95,9 @@
 .conditions { display: grid; grid-column: 1 / -1; grid-template-columns: .93fr 1.05fr 1.02fr; color: var(--ink) }
 .conditions > div { padding-inline: 12px }
 .conditions > div + div { border-left: 1px solid #c4d9d1 }
-.figure-download { float: right; font-size: 15px; line-height: 36px }
-#derivation summary { cursor: pointer; color: var(--wine); font: 500 16px/36px system-ui, sans-serif; width: fit-content }
-#derivation summary:hover { text-decoration: underline; text-underline-offset: 4px }
-#derivation > p { clear: both; max-width: 910px; margin: 12px 0; font-size: 15px }
+#derivation { padding-top: 14px }
+#derivation > p { max-width: 920px; margin: 10px 0 18px; font-size: 15px }
+#derivation > p:last-child { margin: 18px 0 0 }
 
 /* The two lanes share rows. Each local judgment feeds the active set. */
 .diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gap) }
@@ -207,7 +190,6 @@
   #framework .theorem h3 { font-size: 20px }
   #framework .steps h3 { font-size: 20px }
   .steps h3 { gap: 6px }
-  #swap { padding-inline: 5px }
   .theorem .formula { font-size: 19px }
   .steps { grid-template-columns: 1.3fr 1fr 1fr }
   .steps li { gap: 6px }
@@ -220,7 +202,6 @@
   .steps, .diagram { grid-template-columns: minmax(0, 1fr); gap: 19px }
   .steps > section { grid-template-columns: 165px 1fr; grid-template-rows: 1fr }
   .steps h3 { padding: 6px 0 }
-  .priority-heading { flex-direction: column; gap: 0; padding-bottom: 6px }
   .routes, .steps .formula { display: none }
   .steps > section + section::before {
     width: 16px;
@@ -263,7 +244,6 @@
   .scenario .lead span { display: block }
   .steps { gap: 16px }
   .steps > section + section::before { top: -16px; width: 14px; left: calc(50% - 7px) }
-  .priority-heading { flex-direction: row; padding: 0 }
   #framework { margin-top: 10px }
   #framework h3 { font-size: 21px }
   #framework .theorem h3 { font-size: clamp(16px, 4.7vw, 20px) }
@@ -286,8 +266,6 @@
   .conditions h4 { min-width: 40px; color: var(--green) }
   .conditions h4 span { display: none }
   #framework .conditions p { font-size: 13px; line-height: 1.35 }
-  .figure-download, #derivation summary { font-size: 14px }
-  .trace-bar { justify-content: start }
   .lane { padding: 0 9px 10px }
   .lane h3 { margin-inline: -9px }
   .node { padding: 10px 4px }
@@ -325,14 +303,6 @@
   .theorem { margin-top: 12px }
 }
 
-/* Show the worked example without changing the statement of the theorem. */
-.trace-bar { margin-bottom: 14px; color: var(--muted); font-size: 14px }
-.trace-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer }
-#trace-swap { padding: 4px 0; border: 0; margin-right: auto }
-#trace-swap:hover { text-decoration: underline; text-underline-offset: 3px }
-.trace-bar :disabled { opacity: .5; cursor: default }
-#trace { accent-color: var(--wine); width: 16px; height: 16px; margin: 0 }
-.trace-bar[hidden], #framework:not(.tracing) .case-value { display: none }
 #framework .case-value { margin-top: 3px; font: 600 14px/1.4 system-ui, sans-serif; color: var(--accent) }
 #framework .state .case-value { color: var(--text) }
-.tracing .observed { box-shadow: inset 0 0 0 1.5px var(--text) }
+.observed { box-shadow: inset 0 0 0 1.5px var(--text) }

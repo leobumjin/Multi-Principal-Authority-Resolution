@@ -15,8 +15,6 @@ body, h1, h2, h3, figure, p { margin: 0 }
 main { width: min(1040px, 92%); padding: 24px 0 40px; margin: auto }
 a { color: var(--wine); text-decoration: none }
 a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .2em }
-button { font: inherit; color: inherit; background: white; border: 1px solid #b5b6bf; border-radius: 6px; padding: 7px 12px; cursor: pointer }
-button:hover { border-color: var(--wine); color: var(--wine) }
 :focus-visible { outline: 3px solid #4c7db3; outline-offset: 4px }
 ::selection { background: #efe2e6; color: var(--ink) }
 h1, h2, h3 { font: 400 clamp(27px, 3vw, 33px)/1.2 var(--serif); letter-spacing: -.018em; text-wrap: balance }
@@ -28,28 +26,49 @@ nav { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 7px; font-size:
 .brand img { height: .9em; width: auto; margin-right: .14em }
 .lead { font-size: 17px; color: var(--muted); text-wrap: balance }
 .paper { padding-bottom: 20px; text-align: center }
-.masthead, .venue { display: flex; align-items: center; justify-content: center }
-.venue { gap: 7px; font: 25px/1 var(--serif); border-left: 1px solid var(--line); padding: 4px 0 4px 22px; margin-left: 22px }
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+}
+.masthead .brand { grid-area: 1 / 2; padding-inline: 22px; border-inline: 1px solid var(--line) }
+.affiliation { grid-area: 1 / 1; justify-self: end; width: 112px; height: auto }
+.venue { display: flex; align-items: center; gap: 6px; font: 23px/1 var(--serif) }
+.venue img { width: 98px; height: auto }
 .paper h2 { font-size: clamp(21px, 2.5vw, 30px); margin: 10px auto 5px }
 .authors { color: var(--muted); margin: 0 0 9px; text-wrap: balance; font-size: 15px }
-.paper nav { justify-content: center }
+.paper nav, .resources, .resources a { display: flex; align-items: center; justify-content: center }
+.resources { border-left: 1px solid var(--line); padding-left: 20px; gap: 14px }
+.resources a { min-width: 26px; min-height: 26px; gap: 3px }
+.resources a:hover img { opacity: .7 }
 .authors span, .paper nav a { white-space: nowrap }
-@media (prefers-reduced-motion: no-preference) {
-  button, #decision { transition: color .15s, background-color .2s }
+@media (max-width: 820px) {
+  .masthead { gap: 14px }
+  .masthead .brand { padding-inline: 14px }
+  .affiliation { width: 90px }
+  .venue { font-size: 19px }
+  .venue img { width: 78px }
 }
 @media (max-width: 600px) {
   main { padding-block: 12px 18px; width: calc(100% - 36px) }
   .paper { padding-bottom: 10px }
-  .paper .brand { font-size: clamp(28px, 8.6vw, 40px) }
-  .venue { font-size: 16px; padding: 3px 0 3px 10px; margin-left: 10px; gap: 4px }
-  .venue img { width: 18vw; height: auto }
+  .masthead { gap: 8px }
+  .masthead .brand { font-size: clamp(26px, 8vw, 40px); padding-inline: 8px }
+  .affiliation { width: clamp(52px, 16vw, 82px) }
+  .venue { flex-direction: column; justify-self: start; font-size: 14px; gap: 1px }
+  .venue img { width: clamp(48px, 14vw, 74px) }
   .paper h2 { font-size: clamp(17px, 5vw, 21px); margin: 8px auto 5px }
   .authors { font-size: 14px; line-height: 1.45; margin-bottom: 6px }
   .lead, p { font-size: 16px }
-  .paper nav { gap: 4px 14px; font-size: 14px }
+  .paper nav { gap: 4px 12px; font-size: 14px }
+  .resources { gap: 8px; padding-left: 10px }
+  .resources img { width: 21px; height: 21px }
+}
+@media (max-width: 445px) {
+  .resources { flex-basis: 100%; padding-left: 0; border-left: 0; gap: 12px }
 }
 @media (max-width: 370px) {
-  .paper nav { column-gap: 10px; font-size: 13px }
   .authors { font-size: 13px }
 }
 
