@@ -95,3 +95,8 @@ for (const [model, attack, before, after] of attacks) {
     point.append(guarded);
   });
 }
+
+// Keep the controls inactive until their data and handlers are ready.
+for (const control of document.querySelectorAll("button[disabled], select[disabled]")) {
+  control.disabled = false;
+}

@@ -60,3 +60,8 @@ next.addEventListener("click", () => {
   sample.focus();
 });
 changeSet();
+
+// Keep the controls inactive until their data and handlers are ready.
+for (const control of document.querySelectorAll("button[disabled], select[disabled]")) {
+  control.disabled = false;
+}

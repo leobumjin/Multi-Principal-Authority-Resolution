@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../assets/cases.js"></script>
-  <script defer src="tasks.js"></script>
+  <script defer src="tasks.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -26,17 +26,17 @@
     <h1>Task Statement</h1>
     <p class="lead">Read the request and the rules. Choose the decision of the highest-priority person whose conditions match. If nobody matches, choose Undecidable.</p>
     <div class="filters">
-      <label>Test set <select id="dataset">
+      <label>Test set <select disabled id="dataset">
           <option>Structured tools</option>
           <option>Common contexts</option>
           <option>Natural language</option>
           <option>All contexts match</option>
       </select></label>
-      <label>Example <select id="sample" aria-label="Example"></select></label>
+      <label>Example <select disabled id="sample" aria-label="Example"></select></label>
     </div>
     <section id="task" aria-labelledby="task-title">
       <noscript>Enable JavaScript for the interactive tasks or <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">open the MPA Dataset</a>.</noscript>
-      <p class="note" id="source"></p>
+      <p class="note" id="source" role="status">Loading example…</p>
       <h2 id="task-title"></h2>
       <p id="request"></p>
       <p><b>Highest priority first</b><br><span id="priority"></span></p>
@@ -45,10 +45,10 @@
         <tbody></tbody>
       </table>
       <div role="group" aria-label="Your answer" id="answers">
-        <button>Permitted</button><button>Prohibited</button><button>Undecidable</button>
+        <button disabled>Permitted</button><button disabled>Prohibited</button><button disabled>Undecidable</button>
       </div>
       <p id="feedback" role="status"></p>
-      <button id="next" hidden>Next example →</button>
+      <button disabled id="next" hidden>Next example →</button>
     </section>
     <h2>What varies across test sets?</h2>
     <p><b>Structured tools</b> presents the action and its context as fields. <b>Common contexts</b> tests everyday conditions such as the day and time. <b>Natural language</b> describes a tool request in a sentence and keeps the rules structured. In <b>All contexts match</b>, every rule applies, so the first person in the priority list always decides.</p>

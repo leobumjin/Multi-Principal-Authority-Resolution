@@ -25,7 +25,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/scores.js"></script>
-  <script defer src="home.js"></script>
+  <script defer src="home.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -57,11 +57,11 @@
       <p>Change the month or swap the last two people. The <a href="rules/#priority">first person with a matching rule</a> decides.</p>
       <div class="controls">
         <div role="group" aria-label="Month" class="months">
-          <button aria-pressed="false">January</button>
-          <button aria-pressed="true">August</button>
-          <button aria-pressed="false">December</button>
+          <button disabled aria-pressed="false">January</button>
+          <button disabled aria-pressed="true">August</button>
+          <button disabled aria-pressed="false">December</button>
         </div>
-        <button id="swap" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap Olivia and Xavier</button>
+        <button disabled id="swap" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap Olivia and Xavier</button>
       </div>
     </div>
     <figure class="scene">
@@ -96,14 +96,14 @@
     <p>On structured tool requests, all nine models were more accurate with PU-Two. Qwen3-32B went from <strong>77.1% to 98.1%</strong>. Compare the <a href="rules/#methods">other methods</a> below.</p>
     <figure class="chart">
       <div class="filters">
-        <label>Test set <select id="dataset">
+        <label>Test set <select disabled id="dataset">
           <option>Structured tools</option>
           <option>Common contexts</option>
           <option>Natural language</option>
           <option>All contexts match</option>
         </select></label>
-        <label class="left">Method A <select id="first"></select></label>
-        <label class="right">Method B <select id="second"></select></label>
+        <label class="left">Method A <select disabled id="first"></select></label>
+        <label class="right">Method B <select disabled id="second"></select></label>
       </div>
       <table id="comparison">
         <caption class="sr" aria-live="polite"></caption>
