@@ -15,11 +15,12 @@
 
 <p align="center">
   <a href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/">Project page</a> ·
-  <a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview</a> ·
-  <a href="https://openreview.net/pdf?id=Y2R1fJKD5i">Paper</a> ·
+  <a href="https://openreview.net/forum?id=Y2R1fJKD5i">Paper on OpenReview</a> ·
   <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a> ·
   <a href="experiments/iclr2027/README.md">Reproduction guide</a>
 </p>
+
+<p align="center"><small>OpenReview may require a signed-in account with access to the paper.</small></p>
 
 ## Can the agent send a voice message in August?
 
