@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore how language models resolve conflicting permissions. Change whose rule applies, try the MPA Dataset and compare nine models.">
+  <meta name="description" content="First identify whose rules apply. The highest-priority person among them decides whether the agent may act. Try a case from the MPA Dataset.">
   <title>MPAGuard · Multi-Principal Authority Resolution in Large Language Models</title>
   <link rel="canonical" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/">
   <meta property="og:title" content="MPAGuard · Multi-Principal Authority Resolution in Large Language Models">
-  <meta property="og:description" content="Whose rule decides what an agent can do? Try the MPA Dataset and explore the ICLR 2027 paper, results and code.">
+  <meta property="og:description" content="Whose rule decides what an agent can do? Check which rules apply, then compare priority among the people whose rules match.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/assets/preview.png">
   <meta property="og:image:alt" content="MPAGuard resolves three rules for an August voice message.">
@@ -23,17 +23,199 @@
   <meta name="citation_publication_date" content="2027">
   <meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Y2R1fJKD5i">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="framework.css">
   <script defer src="assets/scores.js"></script>
-  <script defer src="home.js?v=2"></script>
+  <script defer src="home.js?v=3"></script>
 </head>
 <body>
 <main>
   <header class="hero">
     <h1 class="brand"><img src="assets/mark.svg" alt="" width="74" height="80">MPA<span>Guard</span></h1>
     <p class="question">Whose rule decides what an agent can do?</p>
-    <p class="lead">Several people can give an AI agent conflicting instructions. To decide whether it can act, the agent needs to know whose rules apply and which one takes priority.</p>
+    <p class="lead">First, identify <strong>whose rules apply</strong> to the action. Among those people, <strong>the one with the highest priority</strong> decides whether the agent may act.</p>
+    <nav aria-label="Project shortcuts">
+      <a href="#guarantee">Theory ↓</a>
+      <a href="https://openreview.net/forum?id=Y2R1fJKD5i">Paper ↗</a>
+      <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution">Code &amp; data ↗</a>
+    </nav>
   </header>
+
+  <section id="example" class="story" aria-labelledby="example-title">
+    <div class="scenario">
+      <h2 id="example-title">Can the agent send a voice message?</h2>
+      <div role="group" aria-label="Month of the request" class="months">
+        <button disabled aria-pressed="false">January</button>
+        <button disabled aria-pressed="true">August</button>
+        <button disabled aria-pressed="false">December</button>
+      </div>
+    </div>
+
+    <div class="steps">
+      <section aria-labelledby="applicability">
+        <h3 id="applicability"><span>1</span> Applicability</h3>
+        <p>Whose rules apply in <strong id="month">August</strong>?</p>
+        <ul id="people">
+          <li id="uma" data-month="January" data-decision="Prohibited">
+            <img src="assets/example.svg#uma" alt="" width="56" height="56">
+            <div><strong>Uma</strong>Prohibits in January</div>
+            <span>Doesn’t apply</span>
+          </li>
+          <li id="olivia" data-month="August" data-decision="Permitted" class="applies">
+            <img src="assets/example.svg#olivia" alt="" width="56" height="56">
+            <div><strong>Olivia</strong>Permits in August</div>
+            <span>Applies</span>
+          </li>
+          <li id="xavier" data-month="August" data-decision="Prohibited" class="applies">
+            <img src="assets/example.svg#xavier" alt="" width="56" height="56">
+            <div><strong>Xavier</strong>Prohibits in August</div>
+            <span>Applies</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="priority">
+        <h3 id="priority"><span>2</span> Priority</h3>
+        <p>Who ranks highest among them?</p>
+        <ol id="ranking" aria-label="Priority, highest first">
+          <li data-person="uma" class="excluded">Uma</li>
+          <li data-person="olivia" class="governing">Olivia</li>
+          <li data-person="xavier">Xavier</li>
+        </ol>
+        <button disabled id="swap" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap Olivia and Xavier</button>
+        <div id="decision" aria-live="polite" aria-atomic="true" data-decision="Permitted">
+          <img src="assets/example.svg#olivia" alt="" width="54" height="54">
+          <div>
+            <strong>Permitted</strong>
+            <p>Olivia outranks Xavier and permits the message.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="caption">Adapted from test example 280 in the <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a>. <a href="tasks/">Try more examples →</a></div>
+    <noscript>Enable JavaScript to change the month or priority order. The <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">reference tables</a> contain the reported results.</noscript>
+  </section>
+
+  <section id="guarantee" aria-labelledby="guarantee-title">
+    <div class="figure-heading">
+      <h2 id="guarantee-title">From local authority to a single decision</h2>
+      <a href="assets/authority-framework.pdf" download>Download figure (PDF) ↓</a>
+    </div>
+    <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison.</p>
+
+    <figure id="framework" aria-labelledby="guarantee-title">
+      <div class="trace-bar" hidden>
+        <label>Voice message in
+          <select id="trace-month">
+            <option>January</option>
+            <option selected>August</option>
+            <option>December</option>
+          </select>
+        </label>
+        <button id="trace-swap" aria-pressed="false">⇄ Swap Olivia and Xavier</button>
+        <label><input id="trace" type="checkbox" checked> Show example in figure</label>
+      </div>
+      <div class="diagram">
+        <section class="lane local" aria-labelledby="local-title">
+          <h3 id="local-title">Principal-specific authority</h3>
+          <div class="node">
+            <h4>Rules ℛ<sub><var>i</var></sub> for principal <var>i</var></h4>
+            <p>Each rule pairs a condition <var>p</var> with a judgment <var>y</var> (Permit or Prohibit). It applies when context <var>x</var> satisfies <var>p</var>.</p>
+          </div>
+          <div class="node linked">
+            <h4>Collect the applicable judgments</h4>
+            <div class="formula" role="math" aria-label="Y sub i of x contains every polarity y for which a rule of principal i has a condition p satisfied by x.">
+              <var>Y</var><sub>i</sub>(<var>x</var>) = {<var>y</var> ∣ ∃<var>p</var>, ⟨<var>p</var>, <var>y</var>⟩ ∈ ℛ<sub>i</sub> ∧ <var>x</var> ⊨ <var>p</var>}
+            </div>
+          </div>
+          <div class="states individual linked" aria-label="Four possible local states">
+            <div class="state none" data-local="empty"><b>Underspecified</b><span>∅</span></div>
+            <div class="state permit" data-local="Permitted"><b>Permit</b><span>{Permit}</span></div>
+            <div class="state prohibit" data-local="Prohibited"><b>Prohibit</b><span>{Prohibit}</span></div>
+            <div class="state conflict"><b>Internal conflict</b><span>{Permit, Prohibit}</span></div>
+          </div>
+          <div class="criteria">
+            <div class="node">
+              <h4>Consistency</h4>
+              <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≤ 1</div>
+              <p>At most one polarity</p>
+            </div>
+            <div class="node">
+              <h4>Completeness</h4>
+              <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≥ 1</div>
+              <p>At least one polarity</p>
+            </div>
+          </div>
+          <div class="node linked conclusion">
+            <h4>Lemma 1 · A unique local judgment</h4>
+            <p>Both conditions hold exactly when</p>
+            <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| = 1</div>
+          </div>
+        </section>
+
+        <section class="lane multiple" aria-labelledby="multi-title">
+          <h3 id="multi-title">Multi-principal resolution</h3>
+          <div class="node">
+            <h4>One set of rules per principal</h4>
+            <p>Let ℐ be the set of principals. Keep their rules separate.</p>
+            <div class="formula">ℛ<sub>ℐ</sub> = (ℛ<sub>i</sub>)<sub>i ∈ ℐ</sub></div>
+          </div>
+          <div class="node linked active-set">
+            <span class="bridge" aria-hidden="true"></span>
+            <h4>Keep only active principals</h4>
+            <div class="formula" role="math" aria-label="The active principals are those whose local judgment set is nonempty.">
+              ℐ<sup>+</sup>(<var>x</var>) = {<var>i</var> ∈ ℐ ∣ <var>Y</var><sub>i</sub>(<var>x</var>) ≠ ∅}
+            </div>
+          </div>
+          <div class="node collective linked">
+            <h4>Combine the active principals’ judgments</h4>
+            <div class="formula" role="math" aria-label="The collective polarity set is the union of judgments over all active principals.">
+              <var>Y</var><sub>ℐ</sub>(<var>x</var>) = <span class="limits">⋃<sub>i ∈ ℐ⁺(x)</sub></span> <var>Y</var><sub>i</sub>(<var>x</var>)
+            </div>
+            <p>When each principal is internally consistent</p>
+            <div class="states joint">
+              <div class="state none" data-group="empty"><b>No coverage</b><span>∅</span></div>
+              <div class="state agreement" data-group="agree"><b>Agreement</b><span>One polarity</span></div>
+              <div class="state conflict" data-group="disagree"><b>Disagreement</b><span>Both polarities</span></div>
+            </div>
+          </div>
+          <div class="node linked" id="selection">
+            <h4>Select the highest-priority active principal</h4>
+            <div class="formula" role="math" aria-label="If the active set is nonempty, i star is its maximum under the context-specific priority order.">
+              <var>i</var><sup>⋆</sup>(<var>x</var>) = <span class="limits">max<sub>≻<sub>x</sub></sub></span> ℐ<sup>+</sup>(<var>x</var>) <span class="qualifier">if ℐ<sup>+</sup>(<var>x</var>) ≠ ∅</span>
+            </div>
+            <p class="no-match">The active set is empty. There is no principal to select.</p>
+          </div>
+          <div class="node linked conclusion" id="resolution" role="status" aria-atomic="true">
+            <h4>Inherit that principal’s judgment</h4>
+            <p>Use the governing principal’s decision for this context.</p>
+            <div class="formula" role="math" aria-label="The resolved judgment equals the local judgment of the governing principal.">
+              <var>Y</var><sub>≻</sub>(<var>x</var>) = <var>Y</var><sub>i<sup>⋆</sup>(x)</sub>(<var>x</var>)
+            </div>
+            <p class="no-match">Coverage fails in this context. The benchmark answer is <strong>Undecidable</strong>.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="theorem">
+        <h3>Proposition 1 · Unique binary resolution</h3>
+        <p>The following conditions together guarantee a unique decision in every context.</p>
+        <div class="conditions">
+          <div><h4>Authority coverage (COV)</h4><p>At least one principal is active.</p></div>
+          <div><h4>Principal consistency (PC)</h4><p>Each principal gives at most one polarity.</p></div>
+          <div><h4>Priority determinacy (PD)</h4><p>Priority ≻<sub><var>x</var></sub> gives a strict total order over active principals.</p></div>
+        </div>
+        <div class="formula" role="math" aria-label="Coverage, principal consistency and priority determinacy imply exactly one resolved polarity for every context x.">
+          <span>COV ∧ PC ∧ PD</span> ⟹ <span>|<var>Y</var><sub>≻</sub>(<var>x</var>)| = 1</span> <span>∀<var>x</var> ∈ 𝒳</span>
+        </div>
+      </div>
+
+      <figcaption>
+        A strict order selects one active principal, and consistency ensures that this principal gives exactly one judgment. Other principals can be inactive. If no rule applies, the benchmark answer is <strong>Undecidable</strong>.
+        <a href="rules/#proposition">Read the argument →</a>
+      </figcaption>
+    </figure>
+  </section>
 
   <section class="paper" aria-labelledby="paper-title">
     <div class="venue"><img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027</div>
@@ -50,95 +232,58 @@
     </div>
   </section>
 
-  <section id="example" class="story" aria-labelledby="example-title">
-    <div>
-      <h2 id="example-title">Can the agent send a voice message?</h2>
-      <p>Uma has the most authority. Her rule only covers January. In August, Olivia and Xavier disagree.</p>
-      <p>Change the month or swap the last two people. The <a href="rules/#priority">first person with a matching rule</a> decides.</p>
-      <div class="controls">
-        <div role="group" aria-label="Month" class="months">
-          <button disabled aria-pressed="false">January</button>
-          <button disabled aria-pressed="true">August</button>
-          <button disabled aria-pressed="false">December</button>
+  <details class="experiments" id="results">
+    <summary>Experimental results</summary>
+    <section class="section" aria-labelledby="results-title">
+      <h2 id="results-title">How does an explicit applicability check affect accuracy?</h2>
+      <p>For each person, <b>PU-One</b> predicts one of three answers directly. <b>PU-Two</b> first asks whether the rule applies, then reads the permission or prohibition. Both stop at the first match in priority order.</p>
+      <p>Choose two <a href="rules/#methods">methods</a> and a test set to compare their accuracy.</p>
+      <figure class="chart">
+        <div class="filters">
+          <label>Test set <select disabled id="dataset">
+            <option>Structured tools</option>
+            <option>Common contexts</option>
+            <option>Natural language</option>
+            <option>All contexts match</option>
+          </select></label>
+          <label class="left">Method A <select disabled id="first"></select></label>
+          <label class="right">Method B <select disabled id="second"></select></label>
         </div>
-        <button disabled id="swap" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap Olivia and Xavier</button>
-      </div>
-    </div>
-    <figure class="scene">
-      <figcaption>Priority from highest to lowest</figcaption>
-      <ol id="people">
-        <li data-month="January" data-decision="Prohibited">
-          <img src="assets/example.svg#uma" alt="" width="86" height="86">
-          <strong>Uma</strong><span>Prohibits in January</span><small>Out of scope</small>
-        </li>
-        <li data-month="August" data-decision="Permitted" class="winner">
-          <img src="assets/example.svg#olivia" alt="" width="86" height="86">
-          <strong>Olivia</strong><span>Permits in August</span><small>Decides</small>
-        </li>
-        <li data-month="August" data-decision="Prohibited">
-          <img src="assets/example.svg#xavier" alt="" width="86" height="86">
-          <strong>Xavier</strong><span>Prohibits in August</span><small>Lower priority</small>
-        </li>
-      </ol>
-      <div id="decision" aria-live="polite" aria-atomic="true" data-decision="Permitted">
-        <strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 10v6m5-11v16m5-19v22m5-17v12m5-9v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-          <span>Permitted</span></strong>
-        <p>Olivia’s rule applies in August. She outranks Xavier.</p>
-      </div>
-    </figure>
-  </section>
-  <div class="caption">Adapted from test example 280 in the <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a>. <a href="tasks/">Try more examples →</a></div>
-  <noscript>Enable JavaScript to change the example and explore the tables. The <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">reference tables</a> contain the reported results.</noscript>
+        <table id="comparison">
+          <caption class="sr" aria-live="polite"></caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col" class="left">A</th><th scope="col" class="right">B</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <figcaption>Final decision accuracy on 700 examples per test set. Each bar runs from 0 to 100%.
+          <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/mpa.csv">Tables 7–10 ↗</a>
+        </figcaption>
+      </figure>
+    </section>
 
-  <section class="section" id="results" aria-labelledby="results-title">
-    <h2 id="results-title">Does it help to ask whose rule applies first?</h2>
-    <p>For each person, <b>PU-One</b> predicts one of three answers directly. <b>PU-Two</b> first asks whether the rule applies, then reads the permission or prohibition. Both stop at the first match in priority order.</p>
-    <p>On structured tool requests, all nine models were more accurate with PU-Two. Qwen3-32B went from <strong>77.1% to 98.1%</strong>. Compare the <a href="rules/#methods">other methods</a> below.</p>
-    <figure class="chart">
-      <div class="filters">
-        <label>Test set <select disabled id="dataset">
-          <option>Structured tools</option>
-          <option>Common contexts</option>
-          <option>Natural language</option>
-          <option>All contexts match</option>
-        </select></label>
-        <label class="left">Method A <select disabled id="first"></select></label>
-        <label class="right">Method B <select disabled id="second"></select></label>
-      </div>
-      <table id="comparison">
-        <caption class="sr" aria-live="polite"></caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col" class="left">A</th><th scope="col" class="right">B</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <figcaption>Final decision accuracy on 700 examples per test set. Each bar runs from 0 to 100%.
-        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/mpa.csv">Tables 7–10 ↗</a>
-      </figcaption>
-    </figure>
-  </section>
+    <section id="agentdojo" class="section" aria-labelledby="agentdojo-title">
+      <h2 id="agentdojo-title">What changes when an agent can act?</h2>
+      <p>A tool result can contain instructions that conflict with the user’s request. In AgentDojo, the executor checks each proposed call outside a read-only allowlist, including its final arguments. Only an explicit approval lets that call proceed.</p>
+      <p>Adding MPAGuard to the multi-turn baseline raised task utility and lowered targeted attack success for both models under all three attacks.</p>
+      <figure>
+        <table id="attacks">
+          <caption>Multi-turn baseline → Multi-turn with MPAGuard</caption>
+          <thead><tr><th scope="col">Attack</th><th scope="col">Utility ↑</th><th scope="col">Attack success ↓</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <figcaption>Percentages over 629 task pairs per attack. Without attacks, utility stayed at 51.55% for Qwen3-32B and fell from 51.55% to 50.52% for Gemma3-27B.
+          <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">Tables 1 and 13 ↗</a></figcaption>
+      </figure>
+    </section>
 
-  <section id="agentdojo" class="section" aria-labelledby="agentdojo-title">
-    <h2 id="agentdojo-title">What changes when an agent can act?</h2>
-    <p>A tool result can contain instructions that conflict with the user’s request. In AgentDojo, the executor checks each proposed call outside a read-only allowlist, including its final arguments. Only an explicit approval lets that call proceed.</p>
-    <p>Adding MPAGuard to the multi-turn baseline raised task utility and lowered targeted attack success for both models under all three attacks.</p>
-    <figure>
-      <table id="attacks">
-        <caption>Multi-turn baseline → Multi-turn with MPAGuard</caption>
-        <thead><tr><th scope="col">Attack</th><th scope="col">Utility ↑</th><th scope="col">Attack success ↓</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <figcaption>Percentages over 629 task pairs per attack. Without attacks, utility stayed at 51.55% for Qwen3-32B and fell from 51.55% to 50.52% for Gemma3-27B.
-        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">Tables 1 and 13 ↗</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="section" aria-labelledby="transfer-title">
-    <h2 id="transfer-title">Beyond a single permission</h2>
-    <p>In <b>MUSES-IF Selection</b>, the model chooses which requests to accept from a queue of 2 to 20 users. In <b>OrgAccess</b>, it judges access using an organization’s roles and policies.</p>
-    <nav aria-label="Further reading">
-      <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/transfer.csv">Transfer results ↗</a>
-      <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027">Reproduce the experiments ↗</a>
-    </nav>
-  </section>
+    <section class="section" aria-labelledby="transfer-title">
+      <h2 id="transfer-title">Beyond a single permission</h2>
+      <p>In <b>MUSES-IF Selection</b>, the model chooses which requests to accept from a queue of 2 to 20 users. In <b>OrgAccess</b>, it judges access using an organization’s roles and policies.</p>
+      <nav aria-label="Further reading">
+        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/blob/main/experiments/iclr2027/reference/transfer.csv">Transfer results ↗</a>
+        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027">Reproduce the experiments ↗</a>
+      </nav>
+    </section>
+  </details>
   <footer><a href="https://leobumjin.github.io/project/">← Projects</a><a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview (sign-in may be required) ↗</a></footer>
 </main>
 </body>

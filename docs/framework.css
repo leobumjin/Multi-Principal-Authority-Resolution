@@ -1,0 +1,153 @@
+/* The two lanes share rows. Each local judgment feeds the active set. */
+.figure-heading, .trace-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.figure-heading a { font-size: 15px }
+#framework { --gap: 42px; margin-top: 20px }
+#framework p { margin: 0; font-size: 14px; line-height: 1.45 }
+#framework h4 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 600 }
+#framework h3 { font-size: 23px; letter-spacing: -.01em }
+#framework h4 + p { margin-top: 3px }
+.diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gap) }
+.lane {
+  --edge: color-mix(in srgb, var(--accent) 32%, white);
+  --tint: color-mix(in srgb, var(--accent) 5%, white);
+  background: color-mix(in srgb, var(--accent) 2%, white);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 0 16px 16px;
+  display: grid;
+  text-align: center;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+}
+.local { --accent: #265684 }
+.multiple { --accent: #65418a }
+.lane h3 {
+  border-radius: 10px 10px 0 0;
+  padding: 12px 4px;
+  margin-inline: -16px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--accent);
+  background: var(--tint);
+}
+.node {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px 8px;
+}
+.node h4 { color: var(--accent) }
+#framework .node p { color: #444c5a }
+.conclusion { background: var(--tint) }
+.formula, .state span, #framework var { font-family: "STIX Two Math", "STIXGeneral", "Cambria Math", "Times New Roman", serif }
+.formula { margin-top: 4px; font-size: 20px; line-height: 1.45 }
+.formula sub, .formula sup { font-size: .71em; line-height: 0; position: relative; vertical-align: baseline }
+.formula sub { bottom: -.28em; font-style: italic }
+.formula sup { top: -.54em }
+.limits { display: inline-grid; vertical-align: middle; line-height: 1.2; margin: 0 1px }
+.formula .limits > sub { position: static; line-height: 1.1 }
+.qualifier { font-size: .9em; margin-left: .65em }
+.linked { position: relative }
+.linked::before, .linked::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%) }
+.linked::before { top: -21px; height: 14px; border-left: 1.5px solid var(--accent) }
+.linked::after { top: -8px; border: 4px solid transparent; border-block: 7px 0; border-top-color: var(--accent); border-top-style: solid }
+.bridge {
+  position: absolute;
+  width: calc(var(--gap) + 34px);
+  height: 14px;
+  right: calc(100% + 1px);
+  top: calc(50% - 7px);
+  background: linear-gradient(90deg, #265684, var(--accent));
+  clip-path: polygon(0 42%, 86% 42%, 86% 0, 100% 50%, 86% 100%, 86% 58%, 0 58%);
+}
+.states, .criteria { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.state {
+  background: var(--fill);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, white);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  font-size: 14px;
+  padding: 8px 4px;
+}
+.state b { font-weight: 600 }
+.state span { color: var(--ink); font-size: 17px }
+.none { --fill: #f3f4f6; --text: #4a5667 }
+.permit { --fill: #e9f5ef; --text: #215844 }
+.agreement { --fill: #eaf2fb; --text: #254f74 }
+.prohibit { --fill: #fbedef; --text: #892939 }
+.conflict { --fill: #fbf2df; --text: #784710 }
+.joint { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; gap: 6px }
+#framework .collective p { margin-top: 8px; font-size: 13px }
+.joint .state { font-size: 13px; padding: 7px 1px }
+.joint .state span { font-size: 15px }
+.theorem {
+  margin-top: 18px;
+  text-align: center;
+  border: 1px solid #99c4b5;
+  background: #f3f9f6;
+  border-radius: 10px;
+  padding: 17px 12px;
+}
+.theorem h3 { color: var(--green); margin-bottom: 6px }
+.conditions { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 14px 0 }
+.conditions > div { padding-inline: 12px }
+.conditions > div + div { border-left: 1px solid #c4d9d1 }
+.theorem .formula { color: #164938; font-size: 23px; word-spacing: .08em }
+.theorem .formula span { display: inline-block }
+.theorem .formula span:last-child { margin-left: 8px }
+#framework figcaption { text-wrap: pretty; max-width: 880px }
+@media (max-width: 970px) {
+  #framework { --gap: 20px }
+  .joint .state { font-size: 12px }
+}
+@media (max-width: 880px) {
+  .diagram, .conditions { grid-template-columns: minmax(0, 1fr) }
+  .diagram { gap: 19px }
+  .lane { grid-template-rows: auto; row-gap: 19px }
+  .bridge { display: none }
+  .joint .state { font-size: 14px }
+  .conditions > div { padding: 9px 0 }
+  .conditions > div + div { border: 0; border-top: 1px solid #c4d9d1 }
+}
+@media (max-width: 480px) {
+  .lane { padding: 0 9px 10px }
+  .lane h3 { margin-inline: -9px }
+  #framework h3 { font-size: 21px }
+  #framework h4 { font-size: 14px }
+  .node { padding: 10px 4px }
+  .formula { font-size: clamp(16px, 5vw, 20px) }
+  .state { font-size: 13px }
+  .state span { font-size: 15px }
+  .joint { grid-template-columns: 1fr }
+  .joint .state { flex-direction: row; justify-content: space-between; padding: 6px 12px }
+  .theorem .formula { font-size: 18px }
+}
+
+/* Show the worked example without changing the statement of the theorem. */
+.trace-bar { margin-bottom: 14px; color: var(--muted); font-size: 14px }
+.trace-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer }
+.trace-bar select { padding: 4px 8px; color: var(--ink) }
+#trace-swap { padding: 4px 0; color: var(--wine); border: 0; background: none; margin-right: auto }
+#trace-swap:hover { text-decoration: underline; text-underline-offset: 3px }
+.trace-bar :disabled { opacity: .5; cursor: default }
+#trace { accent-color: var(--wine); width: 16px; height: 16px; margin: 0 }
+.trace-bar[hidden], #framework:not(.tracing) .case-value { display: none }
+#framework .case-value { margin-top: 3px; font: 600 14px/1.4 system-ui, sans-serif; color: var(--accent) }
+#framework .state .case-value { color: var(--text) }
+.tracing .observed { box-shadow: inset 0 0 0 1.5px var(--text) }
+.no-match, .tracing.uncovered :is(#selection, #resolution) > :not(.no-match) { display: none }
+.tracing.uncovered .no-match { display: block }

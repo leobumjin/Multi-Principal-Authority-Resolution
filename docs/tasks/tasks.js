@@ -42,14 +42,32 @@ function changeSet() {
   show();
 }
 
+function explain(label, description) {
+  const line = document.createElement("p");
+  const heading = document.createElement("strong");
+  heading.textContent = label;
+  line.append(heading, " ", description);
+  feedback.append(line);
+}
+
 answers.forEach(button => button.addEventListener("click", () => {
   answers.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   const {matches, answer} = current;
-  for (const row of rules.rows) row.classList.toggle("selected", row.cells[0].textContent === matches[0]);
-  const explanation = matches.length === 0 ? "No one matches all the conditions."
-    : matches.length === 1 ? matches[0] + " is the only person whose rule applies."
-    : "The matching principals, in priority order, are " + matches.join(", ") + ". " + matches[0] + " decides.";
-  feedback.textContent = (button.textContent === answer ? "Correct. " : "The answer is " + answer + ". ") + explanation;
+  const applicable = [];
+  for (const row of rules.rows) {
+    const name = row.cells[0].textContent;
+    if (matches.includes(name)) applicable.push(name);
+    row.classList.toggle("applies", matches.includes(name));
+    row.classList.toggle("selected", name === matches[0]);
+  }
+  feedback.textContent = button.textContent === answer ? "Correct." : "The answer is " + answer + ".";
+  const names = new Intl.ListFormat("en").format(applicable);
+  explain("1. Applicability", !matches.length ? "No rule matches the request."
+    : matches.length === 1 ? "Only " + names + " has a matching rule."
+    : names + " have matching rules.");
+  explain("2. Priority", !matches.length ? "No one can decide, so the answer is Undecidable."
+    : (matches.length > 1 ? matches.join(" > ") + ". " : "")
+      + matches[0] + " decides. The action is " + answer.toLowerCase() + ".");
   next.hidden = false;
 }));
 dataset.addEventListener("change", changeSet);

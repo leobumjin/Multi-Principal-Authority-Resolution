@@ -7,9 +7,9 @@
   <meta name="description" content="Decide whether an action is permitted, prohibited or undecidable in test cases from the four MPA configurations.">
   <link rel="canonical" href="https://leobumjin.github.io/Multi-Principal-Authority-Resolution/tasks/">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=3">
   <script defer src="../assets/cases.js"></script>
-  <script defer src="tasks.js?v=2"></script>
+  <script defer src="tasks.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -24,7 +24,7 @@
   </header>
   <article>
     <h1>Task Statement</h1>
-    <p class="lead">Read the request and the rules. Choose the decision of the highest-priority person whose conditions match. If nobody matches, choose Undecidable.</p>
+    <p class="lead">First, find everyone whose rule applies to the request. Among them, who ranks highest? Choose that person’s decision. If no rule applies, choose Undecidable.</p>
     <div class="filters">
       <label>Test set <select disabled id="dataset">
           <option>Structured tools</option>
@@ -47,7 +47,7 @@
       <div role="group" aria-label="Your answer" id="answers">
         <button disabled>Permitted</button><button disabled>Prohibited</button><button disabled>Undecidable</button>
       </div>
-      <p id="feedback" role="status"></p>
+      <div id="feedback" role="status" aria-atomic="true"></div>
       <button disabled id="next" hidden>Next example →</button>
     </section>
     <h2>What varies across test sets?</h2>
