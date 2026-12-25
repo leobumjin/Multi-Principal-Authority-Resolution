@@ -21,72 +21,27 @@ button[aria-pressed="true"], .primary { background: var(--wine); color: white; b
 .primary:hover { color: white; background: #622038 }
 :focus-visible { outline: 3px solid #4c7db3; outline-offset: 4px }
 ::selection { background: #efe2e6; color: var(--ink) }
-h1, h2, h3, .question { font: 400 clamp(27px, 3vw, 33px)/1.2 var(--serif); letter-spacing: -.018em; text-wrap: balance }
+h1, h2, h3 { font: 400 clamp(27px, 3vw, 33px)/1.2 var(--serif); letter-spacing: -.018em; text-wrap: balance }
 h3 { font-size: 24px }
 p { margin: 14px 0; text-wrap: pretty }
-figcaption, .caption, .authors, .note { font-size: 14px; color: var(--muted) }
+figcaption, .authors, .note { font-size: 14px; color: var(--muted) }
 figcaption { margin-top: 12px }
 nav, footer { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 7px; font-size: 15px; font-weight: 500 }
 footer { border-top: 1px solid var(--line); padding: 22px 0; justify-content: space-between }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.hero { text-align: center; padding: 26px 0 32px }
-.brand { display: inline-flex; align-items: center; color: var(--wine); font: 400 clamp(46px, 10vw, 80px)/1.12 var(--serif); letter-spacing: -.037em }
+.brand { display: inline-flex; align-items: center; color: var(--wine); font: 400 clamp(32px, 6vw, 62px)/1.12 var(--serif); letter-spacing: -.037em }
 .brand span { color: var(--ink) }
 .brand img { height: .9em; width: auto; margin-right: .14em }
-.question { font-size: clamp(26px, 4vw, 38px); margin: 18px auto 14px }
-.lead { max-width: 675px; font-size: 17px; color: var(--muted); text-wrap: balance; margin: auto }
-.paper { border-block: 1px solid var(--line); padding: 22px 0; display: flex; align-items: center; justify-content: center; gap: 25px }
-.venue { display: flex; align-items: center; gap: 7px; font: 24px/1 var(--serif); padding: 18px 24px 18px 0; border-right: 1px solid var(--line) }
-.paper h2 { font-size: clamp(20px, 2.25vw, 24px) }
+.lead { font-size: 17px; color: var(--muted); text-wrap: balance }
+.paper { padding-bottom: 20px; text-align: center }
+.masthead, .venue { display: flex; align-items: center; justify-content: center }
+.venue { gap: 7px; font: 25px/1 var(--serif); border-left: 1px solid var(--line); padding: 4px 0 4px 22px; margin-left: 22px }
+.paper h2 { font-size: clamp(21px, 2.5vw, 30px); margin: 10px auto 5px }
 .paper h2 a { color: var(--ink) }
-.authors { margin: 5px 0 9px; text-wrap: balance }
-.hero .lead strong { color: var(--ink); font-weight: 600 }
-.hero nav { justify-content: center; margin-top: 16px }
-.story { padding: 28px 0 24px; border-top: 1px solid var(--line) }
-.scenario { display: flex; justify-content: space-between; align-items: center; gap: 16px }
-.months { display: inline-flex; font-size: 15px }
-.months button { border-radius: 0 }
-.months button:first-child { border-radius: 6px 0 0 6px }
-.months button:last-child { border-radius: 0 6px 6px 0 }
-.months button + button { margin-left: -1px }
-.months button[aria-pressed="true"], .months button:hover { position: relative }
-.steps { display: grid; grid-template-columns: 1fr 1fr; margin: 28px 0 22px }
-.steps section { padding-right: clamp(24px, 4vw, 52px) }
-.steps section + section { border-left: 1px solid var(--line); padding: 0 0 0 clamp(24px, 4vw, 52px) }
-.steps h3 { display: flex; align-items: center; gap: 11px; color: var(--wine); font-size: 27px }
-.steps h3 span { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: var(--wine); color: white; font: 600 16px/1 system-ui, sans-serif }
-.steps section > p { color: var(--muted); margin: 6px 0 12px }
-#people, #ranking { padding: 0; margin: 0; list-style: none }
-#people li { display: flex; align-items: center; gap: 14px; padding: 9px 0; color: var(--muted); font-size: 15px; line-height: 1.4 }
-#people li + li { border-top: 1px solid #e5e6e9 }
-#people img { border-radius: 50% }
-#people strong { display: block; font: 21px/1.3 var(--serif); color: var(--ink) }
-#people span { margin-left: auto; font-size: 14px; white-space: nowrap }
-#people .applies span { color: #31546d; font-weight: 600 }
-#people .applies span::before { content: "✓"; margin-right: 6px }
-#people li:not(.applies) img { filter: grayscale(1); opacity: .55 }
-#ranking { display: flex; align-items: baseline; gap: 8px; padding: 10px 0 1px; counter-reset: rank }
-#ranking li { display: flex; align-items: baseline; gap: .3em; counter-increment: rank; font: 400 clamp(20px, 2.35vw, 25px)/1.4 var(--serif) }
-#ranking li::before { content: counter(rank) "."; color: var(--muted); font: 15px/1 system-ui, sans-serif }
-#ranking li + li { margin-left: 6% }
-#ranking .excluded { color: #727682; text-decoration: line-through; text-decoration-thickness: 1px }
-#ranking .governing { font-weight: 700; color: var(--wine) }
-#swap { padding: 5px 0; border: none; background: none; color: var(--wine); font-weight: 500; font-size: 15px }
-#swap:hover { text-decoration: underline; text-underline-offset: .24em }
-#swap span { font-size: 21px; margin-right: 4px; vertical-align: -1px }
-#swap[aria-pressed=true] span { display: inline-block; transform: rotateY(180deg) }
-[data-decision="Permitted"] { --tone: var(--green); --wash: #edf6f2 }
-[data-decision="Prohibited"] { --tone: var(--wine); --wash: #fcf0f2 }
-[data-decision="Undecidable"] { --tone: #615437; --wash: #f7f4eb }
-#decision { margin-top: 14px; min-height: 112px; padding: 14px 20px; background: var(--wash); border-radius: 8px; display: flex; align-items: center; gap: 16px }
-#decision img { border-radius: 50% }
-#decision strong { color: var(--tone); font: 400 26px/1.25 var(--serif) }
-#decision p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; text-wrap: balance }
-.caption a + a { margin-left: 8px }
-#guarantee { padding: 26px 0; border-top: 1px solid var(--line) }
-#guarantee h2 { font-size: clamp(26px, 3vw, 30px) }
-#guarantee > p { max-width: 890px; margin: 10px 0 0 }
-#guarantee a { white-space: nowrap }
+.authors { margin: 0 0 9px; text-wrap: balance; font-size: 15px }
+.paper nav { justify-content: center }
+.authors span, .paper nav a { white-space: nowrap }
+.experiments { border-top: 1px solid var(--line) }
 .experiments summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 24px 0; font: 24px/1.3 var(--serif) }
 .experiments summary::-webkit-details-marker { display: none }
 .experiments summary::after { content: "+"; color: var(--wine); font: 24px/1 system-ui, sans-serif; margin-right: 5px }
@@ -135,44 +90,25 @@ article nav { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 
 #feedback p { margin: 4px 0 }
 #feedback strong { color: var(--wine); margin-right: 4px }
 @media (prefers-reduced-motion: no-preference) {
-  button, #decision, #people img { transition: color .15s, background-color .2s, opacity .2s, filter .2s }
+  button, #decision { transition: color .15s, background-color .2s }
 }
 @media (max-width: 880px) {
-  .story, #guarantee { max-width: 640px; margin: auto }
-  .scenario { flex-direction: column; align-items: start }
-  .steps { grid-template-columns: auto; gap: 20px }
-  .steps section { padding: 0 }
-  .steps section + section { padding: 20px 0 0; border-left: none; border-top: 1px solid var(--line) }
-  #ranking li { font-size: 24px }
-  #decision { min-height: 100px }
-  .paper { text-align: center; flex-direction: column; gap: 15px }
-  .paper nav { justify-content: center }
-  .venue { padding: 0; border: none }
   #comparison td:nth-child(2) { width: 48% }
 }
 @media (max-width: 600px) {
   main { padding-block: 12px 18px; width: calc(100% - 36px) }
-  .hero { padding: 20px 0 26px }
+  .paper { padding-bottom: 10px }
+  .paper .brand { font-size: clamp(28px, 8.6vw, 40px) }
+  .venue { font-size: 16px; padding: 3px 0 3px 10px; margin-left: 10px; gap: 4px }
+  .venue img { width: 18vw; height: auto }
+  .paper h2 { font-size: clamp(17px, 5vw, 21px); margin: 8px auto 5px }
+  .authors { font-size: 14px; line-height: 1.45; margin-bottom: 6px }
   .lead, p { font-size: 16px }
-  .paper nav, .subnav nav { gap: 10px 16px; font-size: 14px }
-  .paper h2 { font-size: 21px }
-  .story, .section, #guarantee { padding: 24px 0 }
-  .steps { margin-block: 25px 18px }
-  .steps h3 { font-size: 24px }
-  .steps section > p { margin: 6px 0 }
-  #people li { gap: 8px; font-size: 14px }
-  #people strong { font-size: 19px }
-  #people span { font-size: 13px }
-  #people img { width: 44px; height: 44px }
-  #ranking { justify-content: space-between }
-  #ranking li { font-size: clamp(18px, 5.6vw, 23px) }
-  #ranking li + li { margin-left: 0 }
-  #decision { padding-inline: 12px; gap: 10px; margin-top: 8px }
-  #decision img { width: 42px; height: 42px }
-  #decision strong { font-size: 23px }
-  .caption a + a { display: block; margin: 5px 0 0 }
-  .months, #answers { font-size: 14px }
-  .months button, #answers button { padding: 9px 8px }
+  .paper nav { gap: 4px 14px; font-size: 14px }
+  .subnav nav { gap: 10px 16px; font-size: 14px }
+  .section { padding: 24px 0 }
+  #answers { font-size: 14px }
+  #answers button { padding: 9px 8px }
   .filters { gap: 10px; font-size: 14px }
   .filters label { display: grid; gap: 3px }
   select { padding: 8px 4px; max-width: 100% }
@@ -187,4 +123,8 @@ article nav { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 
   .subnav { justify-content: center; padding-bottom: 16px }
   .subnav nav { justify-content: center }
   article { margin: 30px auto }
+}
+@media (max-width: 370px) {
+  .paper nav { column-gap: 10px; font-size: 13px }
+  .authors { font-size: 13px }
 }

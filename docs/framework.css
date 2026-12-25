@@ -1,21 +1,130 @@
-/* The two lanes share rows. Each local judgment feeds the active set. */
-.figure-heading, .trace-bar {
+/* The three stages and their formal definitions share one figure. */
+.trace-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
 }
-.figure-heading a { font-size: 15px }
-#framework { --gap: 42px; margin-top: 20px }
+#guarantee { border-top: 1px solid var(--line); padding: 22px 0 }
+#guarantee h2 { font-size: clamp(23px, 2.7vw, 28px) }
+.scenario { text-align: center }
+.scenario .lead { margin: 4px 0 0; font-size: 16px }
+.scenario strong { color: var(--ink); font-weight: 600 }
+#month { color: var(--wine) }
+#swap, #trace-swap { color: var(--wine); background: none; font-size: 14px; font-weight: 500 }
+.priority-heading { display: flex; align-items: center; justify-content: space-evenly; gap: 4px }
+#swap { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; color: var(--accent); border-color: var(--edge); background: white; font-size: 13px }
+#swap:hover { border-color: var(--accent) }
+#swap span { font-size: 19px; line-height: 1 }
+#swap[aria-pressed=true] span { transform: rotateY(180deg) }
+#framework { --gap: 42px; margin-top: 16px }
 #framework p { margin: 0; font-size: 14px; line-height: 1.45 }
 #framework h4 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 600 }
 #framework h3 { font-size: 23px; letter-spacing: -.01em }
 #framework h4 + p { margin-top: 3px }
+.steps {
+  --arrow: clamp(30px, 3.4vw, 44px);
+  display: grid;
+  grid-template-columns: 1.24fr 1fr 1fr;
+  gap: var(--arrow);
+}
+.steps > section {
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--accent);
+  background: var(--tint);
+}
+.steps > section + section::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 5px);
+  top: calc(50% - 7px);
+  width: calc(var(--arrow) - 8px);
+  height: 14px;
+  background: var(--accent);
+  clip-path: polygon(0 43%, calc(100% - 9px) 43%, calc(100% - 9px) 4%, 100% 50%, calc(100% - 9px) 96%, calc(100% - 9px) 57%, 0 57%);
+}
+/* Trace the two matching rules to their actual ranks, including after a swap. */
+.routes {
+  grid-row: 2 / 3;
+  position: absolute;
+  right: 100%;
+  width: calc(var(--arrow) + 2px);
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.routes .lower { opacity: .5 }
+.routes .reversed, .priority-heading:has([aria-pressed=true]) + .routes .original { display: none }
+.priority-heading:has([aria-pressed=true]) + .routes .reversed { display: inline }
+@media (min-width: 881px) {
+  .steps > section:nth-child(2)::before { display: none }
+  #decision::before { grid-row: 2 / 3 }
+}
+.steps h3 { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 0 }
+.steps h3 span { display: grid; place-items: center; border-radius: 50%; background: var(--accent); width: 24px; height: 24px; font: 600 14px/1 system-ui, sans-serif; color: white }
+.steps .formula { margin: 0; text-align: center; padding: 6px 0; font-size: 19px; border-top: 1px solid var(--edge) }
+#people, #ranking { padding: 0 14px; margin: 0; list-style: none; background: white; color: var(--ink); display: grid; grid-template-rows: repeat(3, 1fr) }
+.steps li { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-height: 58px; line-height: 1.32 }
+.steps li + li { border-top: 1px solid var(--edge) }
+#people li { color: var(--muted); font-size: 14px }
+#people img, .portrait img { display: block; border-radius: 50% }
+#people strong, #ranking span { font: 19px/1.25 var(--serif); color: var(--ink) }
+#people strong { display: block }
+#people span, #ranking small { margin-left: auto; white-space: nowrap; font-size: 13px; color: var(--muted) }
+#people .applies span, #ranking .governing small { color: var(--accent); font-weight: 600 }
+#people .applies span::before { content: "✓"; margin-right: 4px }
+#people li:not(.applies) img { filter: grayscale(1); opacity: .55 }
+#ranking { counter-reset: rank }
+#ranking li { counter-increment: rank }
+#ranking li::before { content: counter(rank); color: var(--muted); font: 500 16px/1 system-ui, sans-serif; min-width: 1em; text-align: center }
+#ranking .excluded span { color: #6e7280; text-decoration: line-through }
+#ranking .governing { background: var(--tint); margin-inline: -14px; padding-inline: 14px }
+#ranking .governing span { font-weight: bold; color: var(--accent) }
+#decision { --accent: var(--green) }
+#decision[data-decision="Prohibited"] { --accent: var(--wine) }
+.outcome { display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center; text-align: center; padding: 10px 15px }
+.portrait { position: relative }
+.portrait span { position: absolute; right: -4px; bottom: 0; background: var(--accent); color: white; border: 2px solid white; border-radius: 50%; width: 26px; font: 600 16px/22px system-ui, sans-serif }
+.outcome strong { font: 400 28px/1.2 var(--serif) }
+#framework .outcome p { color: var(--ink); margin-top: 4px; text-wrap: balance }
+.theorem {
+  margin-block: 16px 12px;
+  padding: 14px 10px;
+  border-block: 1px solid #acc8be;
+  background: #f3f9f6;
+  color: var(--green);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.theorem h3 { margin-left: 12px }
+.theorem .formula { margin: 0 12px 0 0; grid-area: 1 / 2; color: #164938; font-size: 21px; word-spacing: .08em }
+.theorem .formula span { display: inline-block }
+.theorem .formula span:last-child { margin-left: 8px }
+.conditions { display: grid; grid-column: 1 / -1; grid-template-columns: .93fr 1.05fr 1.02fr; color: var(--ink) }
+.conditions > div { padding-inline: 12px }
+.conditions > div + div { border-left: 1px solid #c4d9d1 }
+#framework figcaption { margin-top: 10px }
+figcaption a + a { margin-left: 8px }
+.figure-links { float: right; line-height: 2.4 }
+#derivation summary { cursor: pointer; color: var(--wine); font: 500 16px/36px system-ui, sans-serif; width: fit-content }
+#derivation summary:hover { text-decoration: underline; text-underline-offset: 4px }
+#derivation > p { clear: both; max-width: 910px; margin: 12px 0; font-size: 15px }
+
+/* The two lanes share rows. Each local judgment feeds the active set. */
 .diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gap) }
-.lane {
+.steps > section, .lane {
   --edge: color-mix(in srgb, var(--accent) 32%, white);
   --tint: color-mix(in srgb, var(--accent) 5%, white);
+}
+.lane {
   background: color-mix(in srgb, var(--accent) 2%, white);
   border: 1px solid var(--edge);
   border-radius: 10px;
@@ -25,8 +134,8 @@
   grid-row: span 6;
   grid-template-rows: subgrid;
 }
-.local { --accent: #265684 }
-.multiple { --accent: #65418a }
+.steps > :first-child, .local { --accent: #265684 }
+.steps > :nth-child(2), .multiple { --accent: #65418a }
 .lane h3 {
   border-radius: 10px 10px 0 0;
   padding: 12px 4px;
@@ -94,54 +203,137 @@
 #framework .collective p { margin-top: 8px; font-size: 13px }
 .joint .state { font-size: 13px; padding: 7px 1px }
 .joint .state span { font-size: 15px }
-.theorem {
-  margin-top: 18px;
-  text-align: center;
-  border: 1px solid #99c4b5;
-  background: #f3f9f6;
-  border-radius: 10px;
-  padding: 17px 12px;
-}
-.theorem h3 { color: var(--green); margin-bottom: 6px }
-.conditions { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 14px 0 }
-.conditions > div { padding-inline: 12px }
-.conditions > div + div { border-left: 1px solid #c4d9d1 }
-.theorem .formula { color: #164938; font-size: 23px; word-spacing: .08em }
-.theorem .formula span { display: inline-block }
-.theorem .formula span:last-child { margin-left: 8px }
-#framework figcaption { text-wrap: pretty; max-width: 880px }
 @media (max-width: 970px) {
   #framework { --gap: 20px }
   .joint .state { font-size: 12px }
+  #framework .theorem h3 { font-size: 20px }
+  #framework .steps h3 { font-size: 20px }
+  .steps h3 { gap: 6px }
+  #swap { padding-inline: 5px }
+  .theorem .formula { font-size: 19px }
+  .steps { grid-template-columns: 1.3fr 1fr 1fr }
+  .steps li { gap: 6px }
+  #ranking small, #people span { font-size: 12px }
+  #people img { width: 36px; height: 36px }
 }
 @media (max-width: 880px) {
-  .diagram, .conditions { grid-template-columns: minmax(0, 1fr) }
-  .diagram { gap: 19px }
+  #guarantee { max-width: 640px; margin: auto; padding-block: 14px }
+  #framework { margin-top: 12px }
+  .steps, .diagram { grid-template-columns: minmax(0, 1fr); gap: 19px }
+  .steps > section { grid-template-columns: 165px 1fr; grid-template-rows: 1fr }
+  .steps h3 { padding: 6px 0 }
+  .priority-heading { flex-direction: column; gap: 0; padding-bottom: 6px }
+  .routes, .steps .formula { display: none }
+  .steps > section + section::before {
+    width: 16px;
+    left: calc(50% - 8px);
+    top: -18px;
+    transform: rotate(90deg);
+  }
+  .steps li { min-height: 47px }
+  #people { border-radius: 0 10px 10px 0 }
+  #people strong { font-size: 17px }
+  #people span, #ranking small { font-size: 13px }
+  #ranking { grid-template: 1fr / repeat(3, 1fr); padding: 0; border-radius: inherit }
+  #ranking li { flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; text-align: center; padding: 7px 0; border: 0 }
+  #ranking li + li { border-left: 1px solid var(--edge) }
+  #ranking .governing { margin: 0; padding-inline: 0 }
+  #ranking small { width: 100% }
+  #ranking span { font-size: 18px }
+  #ranking li::before { font-size: 14px }
+  .outcome { flex-direction: row; gap: 12px; padding: 9px 12px }
+  .outcome div + div { text-align: left }
+  .outcome strong { font-size: 22px }
+  .portrait img { width: 52px; height: 52px }
+  .portrait span { width: 22px; font-size: 14px; line-height: 18px }
+  #framework .outcome p { margin-top: 2px; line-height: 1.3 }
+  .theorem { display: flex; flex-direction: column; text-align: center; gap: 8px; padding: 10px 4px; margin: 12px 0 8px }
+  .theorem h3, .theorem .formula { margin: 0 }
+  .conditions { grid-template-columns: 1fr; text-align: left; gap: 5px }
+  .conditions > div { display: flex; align-items: baseline; padding: 0; gap: 10px }
+  .conditions > div + div { border: 0 }
+  #framework .conditions p { margin: 0 }
   .lane { grid-template-rows: auto; row-gap: 19px }
   .bridge { display: none }
   .joint .state { font-size: 14px }
-  .conditions > div { padding: 9px 0 }
-  .conditions > div + div { border: 0; border-top: 1px solid #c4d9d1 }
 }
-@media (max-width: 480px) {
+@media (max-width: 690px) {
+  :root { scroll-padding-top: 8px }
+  #guarantee { padding-top: 11px }
+  #guarantee h2 { font-size: 20px }
+  .scenario .lead { font-size: 14px; line-height: 1.35 }
+  .scenario .lead span { display: block }
+  .steps { gap: 16px }
+  .steps > section + section::before { top: -16px; width: 14px; left: calc(50% - 7px) }
+  .priority-heading { flex-direction: row; padding: 0 }
+  #framework { margin-top: 10px }
+  #framework h3 { font-size: 21px }
+  #framework .theorem h3 { font-size: clamp(16px, 4.7vw, 20px) }
+  #framework .steps h3 { font-size: 19px }
+  .steps > section { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
+  .steps h3 span { width: 20px; height: 20px; font-size: 13px }
+  #people, #ranking { border-radius: 0 0 10px 10px }
+  #people { padding-inline: 10px }
+  #people li { font-size: 13px; line-height: 1.24; min-height: 37px; padding: 3px 0 }
+  #people img { height: 30px; width: 30px }
+  #people li > div { display: flex; align-items: baseline }
+  #people strong { min-width: 56px; line-height: 1.15 }
+  #decision { grid-template-columns: auto 1fr; grid-template-rows: 1fr; padding-inline: 10px }
+  .outcome { padding: 8px 0; gap: 10px }
+  .portrait img { width: 42px; height: 42px }
+  .portrait span { width: 20px; line-height: 16px }
+  #framework .outcome p { font-size: 13px }
+  .conditions { padding-inline: 5px }
+  #framework h4 { font-size: 14px }
+  .conditions h4 { min-width: 40px; color: var(--green) }
+  .conditions h4 span { display: none }
+  #framework .conditions p { font-size: 13px; line-height: 1.35 }
+  .figure-links { font-size: 13px; gap: 12px }
+  #derivation summary { font-size: 14px }
+  figcaption a + a { display: block; margin: 3px 0 0 }
+  .trace-bar { justify-content: start }
   .lane { padding: 0 9px 10px }
   .lane h3 { margin-inline: -9px }
-  #framework h3 { font-size: 21px }
-  #framework h4 { font-size: 14px }
   .node { padding: 10px 4px }
   .formula { font-size: clamp(16px, 5vw, 20px) }
   .state { font-size: 13px }
   .state span { font-size: 15px }
   .joint { grid-template-columns: 1fr }
   .joint .state { flex-direction: row; justify-content: space-between; padding: 6px 12px }
-  .theorem .formula { font-size: 18px }
+  .theorem .formula { font-size: clamp(15px, 4.7vw, 19px); word-spacing: normal }
+}
+@media (max-width: 380px) {
+  .figure-links { float: none }
+  #ranking small, #people span { font-size: 12px }
+}
+@media (max-width: 355px) {
+  :root { scroll-padding-top: 0 }
+  main { width: calc(100% - 20px) }
+  #guarantee { padding-top: 8px }
+  .scenario .lead { font-size: 13px }
+  .steps h3 { padding-block: 4px }
+  #people { padding-inline: 5px }
+  #people strong { min-width: 48px; font-size: 15px }
+  #decision { padding-inline: 6px }
+  .outcome { padding-block: 5px }
+  .portrait { display: none }
+  .theorem { gap: 5px; padding-block: 6px; margin-top: 8px }
+  #framework .theorem h3 { font-size: 15px }
+  .conditions { gap: 3px; padding-inline: 0 }
+  .conditions > div { gap: 6px }
+  .conditions h4 { min-width: 32px }
+}
+@media (min-width: 881px) and (max-height: 760px) {
+  .paper { padding-bottom: 14px }
+  #guarantee { padding-top: 14px }
+  #framework { margin-top: 12px }
+  .theorem { margin-top: 12px }
 }
 
 /* Show the worked example without changing the statement of the theorem. */
 .trace-bar { margin-bottom: 14px; color: var(--muted); font-size: 14px }
 .trace-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer }
-.trace-bar select { padding: 4px 8px; color: var(--ink) }
-#trace-swap { padding: 4px 0; color: var(--wine); border: 0; background: none; margin-right: auto }
+#trace-swap { padding: 4px 0; border: 0; margin-right: auto }
 #trace-swap:hover { text-decoration: underline; text-underline-offset: 3px }
 .trace-bar :disabled { opacity: .5; cursor: default }
 #trace { accent-color: var(--wine); width: 16px; height: 16px; margin: 0 }
@@ -149,5 +341,3 @@
 #framework .case-value { margin-top: 3px; font: 600 14px/1.4 system-ui, sans-serif; color: var(--accent) }
 #framework .state .case-value { color: var(--text) }
 .tracing .observed { box-shadow: inset 0 0 0 1.5px var(--text) }
-.no-match, .tracing.uncovered :is(#selection, #resolution) > :not(.no-match) { display: none }
-.tracing.uncovered .no-match { display: block }

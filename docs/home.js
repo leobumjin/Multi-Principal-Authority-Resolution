@@ -1,97 +1,72 @@
 "use strict";
 
-const people = document.querySelectorAll("#people li");
+const people = [...document.querySelectorAll("#people li")];
 const ranking = document.querySelector("#ranking");
-const monthButtons = document.querySelectorAll(".months button");
 const swap = document.querySelector("#swap");
 const decision = document.querySelector("#decision");
 const figure = document.querySelector("#framework");
 const trace = document.querySelector("#trace");
-const traceMonth = document.querySelector("#trace-month");
 const traceSwap = document.querySelector("#trace-swap");
+const nameOf = person => person.querySelector("strong").textContent;
 
-function traceExample(month, applicable, ordered) {
-  const names = people => people.map(person => person.querySelector("strong").textContent);
-  const active = [...people].filter(person => applicable.has(person.id));
-  const polarities = new Set(active.map(person => person.dataset.decision));
-  const collective = ["empty", "agree", "disagree"][polarities.size];
-  const [governing] = ordered;
-  const message = governing && document.getElementById(governing.dataset.person).dataset.decision;
-  traceMonth.value = month;
-  traceSwap.setAttribute("aria-pressed", swap.getAttribute("aria-pressed"));
-  figure.classList.toggle("uncovered", !governing);
-
-  // The local and active sets are independent of the priority ordering.
-  figure.querySelectorAll(".case-value").forEach(element => element.remove());
-  function annotate(node, text) {
-    const tag = document.createElement("span");
-    tag.className = "case-value";
-    tag.textContent = text;
-    node.append(tag);
-  }
-  for (const state of figure.querySelectorAll("[data-local]")) {
-    const group = [...people].filter(person =>
-      (applicable.has(person.id) ? person.dataset.decision : "empty") === state.dataset.local
-    );
-    if (group.length) annotate(state, names(group).join(", "));
-  }
-  for (const state of figure.querySelectorAll("[data-group]")) {
-    state.classList.toggle("observed", state.dataset.group === collective);
-  }
-  annotate(figure.querySelector(".active-set"), active.length ? "{" + names(active).join(", ") + "}" : "∅");
-  if (governing) {
-    annotate(figure.querySelector("#selection"), ordered.map(item => item.textContent).join(" ≻ "));
-    annotate(figure.querySelector("#resolution"),
-      governing.textContent + " → " + (message === "Permitted" ? "Permit" : "Prohibit"));
-  }
+// Evaluate each rule once for the August request. A prohibition can match too.
+const month = document.querySelector("#month").textContent;
+const active = people.filter(person => person.dataset.month === month);
+for (const person of people) {
+  const matches = active.includes(person);
+  person.classList.toggle("applies", matches);
+  person.querySelector("span").textContent = matches ? "Applies" : "No match";
 }
+
+function annotate(node, text) {
+  const tag = node.querySelector(".case-value") ?? document.createElement("span");
+  tag.className = "case-value";
+  tag.textContent = text;
+  node.append(tag);
+}
+
+// The active set and its local judgments stay fixed when the priority changes.
+for (const state of figure.querySelectorAll("[data-local]")) {
+  const group = people.filter(person =>
+    (active.includes(person) ? person.dataset.decision : "empty") === state.dataset.local
+  );
+  if (group.length) annotate(state, group.map(nameOf).join(", "));
+}
+annotate(figure.querySelector(".active-set"), "{" + active.map(nameOf).join(", ") + "}");
+const polarities = new Set(active.map(person => person.dataset.decision));
+const collective = ["empty", "agree", "disagree"][polarities.size];
+figure.querySelector(`[data-group="${collective}"]`).classList.add("observed");
 
 function resolveExample() {
-  const month = document.querySelector(".months [aria-pressed=true]").textContent;
-  document.querySelector("#month").textContent = month;
-
-  // Applicability depends on context alone. A prohibition can match too.
-  const applicable = new Set();
-  for (const person of people) {
-    const matches = person.dataset.month === month;
-    if (matches) applicable.add(person.id);
-    person.classList.toggle("applies", matches);
-    person.querySelector("span").textContent = matches ? "Applies" : "Doesn’t apply";
-  }
-
-  // Only people with matching rules participate in priority resolution.
   const order = [...ranking.children];
-  const ordered = order.filter(item => applicable.has(item.dataset.person));
+  const principals = order.map(item => document.getElementById(item.dataset.person));
+  const ordered = principals.filter(person => active.includes(person));
   const [governing, other] = ordered;
-  for (const item of order) {
-    item.classList.toggle("excluded", !applicable.has(item.dataset.person));
-    item.classList.toggle("governing", item === governing);
-  }
+  order.forEach((item, index) => {
+    const person = principals[index];
+    const excluded = !active.includes(person);
+    item.classList.toggle("excluded", excluded);
+    item.classList.toggle("governing", person === governing);
+    item.querySelector("small").textContent = excluded ? "Inactive"
+      : person === governing ? "Highest active" : "Lower priority";
+  });
 
-  const rule = governing && document.getElementById(governing.dataset.person);
-  const label = rule?.dataset.decision ?? "Undecidable";
-  const portrait = decision.querySelector("img");
-  portrait.hidden = !rule;
-  if (rule) portrait.src = rule.querySelector("img").src;
+  const label = governing.dataset.decision;
+  const permitted = label === "Permitted";
   decision.dataset.decision = label;
+  decision.querySelector("img").src = governing.querySelector("img").src;
+  decision.querySelector(".portrait span").textContent = permitted ? "✓" : "×";
   decision.querySelector("strong").textContent = label;
-  const action = label === "Permitted" ? "permits" : "prohibits";
-  const reason = !governing ? `No rule covers ${month}, so no one can decide.`
-    : !other ? `Only ${governing.textContent}’s rule applies. It ${action} the message.`
-    : `${governing.textContent} outranks ${other.textContent} and ${action} the message.`;
-  decision.querySelector("p").textContent = reason;
-  traceExample(month, applicable, ordered);
+  decision.querySelector("p").textContent =
+    `${nameOf(governing)} outranks ${nameOf(other)}.`;
+  annotate(figure.querySelector("#selection"), ordered.map(nameOf).join(" ≻ "));
+  annotate(figure.querySelector("#resolution"), nameOf(governing) + " → " + (permitted ? "Permit" : "Prohibit"));
 }
-
-function chooseMonth(month) {
-  monthButtons.forEach(item => item.setAttribute("aria-pressed", String(item.textContent === month)));
-  resolveExample();
-}
-monthButtons.forEach(button => button.addEventListener("click", () => chooseMonth(button.textContent)));
-traceMonth.addEventListener("change", () => chooseMonth(traceMonth.value));
 
 function swapPriorities() {
-  swap.setAttribute("aria-pressed", String(swap.getAttribute("aria-pressed") !== "true"));
+  const reversed = swap.getAttribute("aria-pressed") !== "true";
+  swap.setAttribute("aria-pressed", String(reversed));
+  traceSwap.setAttribute("aria-pressed", String(reversed));
   ranking.append(ranking.children[1]);
   resolveExample();
 }
@@ -100,26 +75,25 @@ traceSwap.addEventListener("click", swapPriorities);
 
 function toggleTrace() {
   figure.classList.toggle("tracing", trace.checked);
-  traceMonth.disabled = !trace.checked;
   traceSwap.disabled = !trace.checked;
 }
 trace.addEventListener("change", toggleTrace);
 figure.querySelector(".trace-bar").hidden = false;
 resolveExample();
 
-// Preserve direct links to the results and individual benchmarks.
-const results = document.querySelector("#results");
-function revealResults() {
+// Preserve direct links to the detailed theory and individual benchmarks.
+function revealSection() {
   const target = document.getElementById(location.hash.slice(1));
-  if (results.contains(target)) {
-    results.open = true;
+  const section = target?.closest("details");
+  if (section) {
+    section.open = true;
     target.scrollIntoView();
   }
 }
 document.querySelector('a[href="#results"]').addEventListener("click", () => {
-  results.open = true;
+  document.querySelector("#results").open = true;
 });
-window.addEventListener("hashchange", revealResults);
+window.addEventListener("hashchange", revealSection);
 
 const { models, mpa, attacks } = studyScores;
 const dataset = document.querySelector("#dataset");
@@ -183,8 +157,8 @@ for (const [model, attack, before, after] of attacks) {
 }
 
 // Keep the controls inactive until their data and handlers are ready.
-for (const control of document.querySelectorAll(".story button, .filters select")) {
+for (const control of document.querySelectorAll("#swap, .filters select")) {
   control.disabled = false;
 }
 toggleTrace();
-revealResults();
+revealSection();

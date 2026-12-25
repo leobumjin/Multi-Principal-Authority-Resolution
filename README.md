@@ -34,7 +34,8 @@ above Xavier, so the agent has permission.
   </a>
 </p>
 
-[Change the month or swap priorities](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example).
+[Swap Olivia and Xavier](https://leobumjin.github.io/Multi-Principal-Authority-Resolution/#example)
+to see how the same two applicable rules yield **Prohibited** when Xavier ranks higher.
 In a month no rule covers, the answer is **Undecidable**.
 
 MPAGuard separates two questions. **Applicability** asks whose rules cover

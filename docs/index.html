@@ -23,213 +23,217 @@
   <meta name="citation_publication_date" content="2027">
   <meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Y2R1fJKD5i">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="framework.css">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="framework.css?v=4">
   <script defer src="assets/scores.js"></script>
-  <script defer src="home.js?v=3"></script>
+  <script defer src="home.js?v=4"></script>
 </head>
 <body>
 <main>
-  <header class="hero">
-    <h1 class="brand"><img src="assets/mark.svg" alt="" width="74" height="80">MPA<span>Guard</span></h1>
-    <p class="question">Whose rule decides what an agent can do?</p>
-    <p class="lead">First, identify <strong>whose rules apply</strong> to the action. Among those people, <strong>the one with the highest priority</strong> decides whether the agent may act.</p>
-    <nav aria-label="Project shortcuts">
-      <a href="#guarantee">Theory ↓</a>
-      <a href="https://openreview.net/forum?id=Y2R1fJKD5i">Paper ↗</a>
+  <header class="paper" aria-labelledby="paper-title">
+    <div class="masthead">
+      <h1 class="brand"><img src="assets/mark.svg" alt="" width="74" height="80">MPA<span>Guard</span></h1>
+      <div class="venue"><img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027</div>
+    </div>
+    <h2 id="paper-title"><a href="https://openreview.net/forum?id=Y2R1fJKD5i">Multi-Principal Authority Resolution in Large Language Models</a></h2>
+    <p class="authors"><span>Bumjin Park</span>, <span>Yonguk Park</span>, <span>Jongeun Baek</span>, <span>Yeonjea Kim</span>, <span>Jaesik Choi</span></p>
+    <nav aria-label="Study resources">
+      <a href="rules/">Rule Statement →</a>
+      <a href="tasks/">Task Statement →</a>
+      <a href="#results">Results ↓</a>
+      <a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview ↗</a>
       <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution">Code &amp; data ↗</a>
     </nav>
   </header>
 
-  <section id="example" class="story" aria-labelledby="example-title">
-    <div class="scenario">
-      <h2 id="example-title">Can the agent send a voice message?</h2>
-      <div role="group" aria-label="Month of the request" class="months">
-        <button disabled aria-pressed="false">January</button>
-        <button disabled aria-pressed="true">August</button>
-        <button disabled aria-pressed="false">December</button>
-      </div>
+  <section id="guarantee" aria-labelledby="example-title">
+    <div class="scenario" id="example">
+      <h2 id="example-title">Can the agent send a voice message in <span id="month">August</span>?</h2>
+      <p class="lead">First check <strong>whose rules apply</strong>. <span>Follow the <strong>highest-ranked person among them</strong>.</span></p>
     </div>
 
-    <div class="steps">
-      <section aria-labelledby="applicability">
-        <h3 id="applicability"><span>1</span> Applicability</h3>
-        <p>Whose rules apply in <strong id="month">August</strong>?</p>
-        <ul id="people">
-          <li id="uma" data-month="January" data-decision="Prohibited">
-            <img src="assets/example.svg#uma" alt="" width="56" height="56">
-            <div><strong>Uma</strong>Prohibits in January</div>
-            <span>Doesn’t apply</span>
-          </li>
-          <li id="olivia" data-month="August" data-decision="Permitted" class="applies">
-            <img src="assets/example.svg#olivia" alt="" width="56" height="56">
-            <div><strong>Olivia</strong>Permits in August</div>
-            <span>Applies</span>
-          </li>
-          <li id="xavier" data-month="August" data-decision="Prohibited" class="applies">
-            <img src="assets/example.svg#xavier" alt="" width="56" height="56">
-            <div><strong>Xavier</strong>Prohibits in August</div>
-            <span>Applies</span>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="priority">
-        <h3 id="priority"><span>2</span> Priority</h3>
-        <p>Who ranks highest among them?</p>
-        <ol id="ranking" aria-label="Priority, highest first">
-          <li data-person="uma" class="excluded">Uma</li>
-          <li data-person="olivia" class="governing">Olivia</li>
-          <li data-person="xavier">Xavier</li>
-        </ol>
-        <button disabled id="swap" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap Olivia and Xavier</button>
-        <div id="decision" aria-live="polite" aria-atomic="true" data-decision="Permitted">
-          <img src="assets/example.svg#olivia" alt="" width="54" height="54">
-          <div>
-            <strong>Permitted</strong>
-            <p>Olivia outranks Xavier and permits the message.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-    <div class="caption">Adapted from test example 280 in the <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a>. <a href="tasks/">Try more examples →</a></div>
-    <noscript>Enable JavaScript to change the month or priority order. The <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">reference tables</a> contain the reported results.</noscript>
-  </section>
-
-  <section id="guarantee" aria-labelledby="guarantee-title">
-    <div class="figure-heading">
-      <h2 id="guarantee-title">From local authority to a single decision</h2>
-      <a href="assets/authority-framework.pdf" download>Download figure (PDF) ↓</a>
-    </div>
-    <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison.</p>
-
-    <figure id="framework" aria-labelledby="guarantee-title">
-      <div class="trace-bar" hidden>
-        <label>Voice message in
-          <select id="trace-month">
-            <option>January</option>
-            <option selected>August</option>
-            <option>December</option>
-          </select>
-        </label>
-        <button id="trace-swap" aria-pressed="false">⇄ Swap Olivia and Xavier</button>
-        <label><input id="trace" type="checkbox" checked> Show example in figure</label>
-      </div>
-      <div class="diagram">
-        <section class="lane local" aria-labelledby="local-title">
-          <h3 id="local-title">Principal-specific authority</h3>
-          <div class="node">
-            <h4>Rules ℛ<sub><var>i</var></sub> for principal <var>i</var></h4>
-            <p>Each rule pairs a condition <var>p</var> with a judgment <var>y</var> (Permit or Prohibit). It applies when context <var>x</var> satisfies <var>p</var>.</p>
-          </div>
-          <div class="node linked">
-            <h4>Collect the applicable judgments</h4>
-            <div class="formula" role="math" aria-label="Y sub i of x contains every polarity y for which a rule of principal i has a condition p satisfied by x.">
-              <var>Y</var><sub>i</sub>(<var>x</var>) = {<var>y</var> ∣ ∃<var>p</var>, ⟨<var>p</var>, <var>y</var>⟩ ∈ ℛ<sub>i</sub> ∧ <var>x</var> ⊨ <var>p</var>}
-            </div>
-          </div>
-          <div class="states individual linked" aria-label="Four possible local states">
-            <div class="state none" data-local="empty"><b>Underspecified</b><span>∅</span></div>
-            <div class="state permit" data-local="Permitted"><b>Permit</b><span>{Permit}</span></div>
-            <div class="state prohibit" data-local="Prohibited"><b>Prohibit</b><span>{Prohibit}</span></div>
-            <div class="state conflict"><b>Internal conflict</b><span>{Permit, Prohibit}</span></div>
-          </div>
-          <div class="criteria">
-            <div class="node">
-              <h4>Consistency</h4>
-              <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≤ 1</div>
-              <p>At most one polarity</p>
-            </div>
-            <div class="node">
-              <h4>Completeness</h4>
-              <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≥ 1</div>
-              <p>At least one polarity</p>
-            </div>
-          </div>
-          <div class="node linked conclusion">
-            <h4>Lemma 1 · A unique local judgment</h4>
-            <p>Both conditions hold exactly when</p>
-            <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| = 1</div>
+    <figure id="framework" aria-labelledby="example-title">
+      <div class="steps">
+        <section aria-labelledby="applicability">
+          <h3 id="applicability"><span>1</span> Applicability</h3>
+          <ul id="people">
+            <li id="uma" data-month="January" data-decision="Prohibited">
+              <img src="assets/example.svg#uma" alt="" width="44" height="44">
+              <div><strong>Uma</strong>Prohibits in January</div>
+              <span>No match</span>
+            </li>
+            <li id="olivia" data-month="August" data-decision="Permitted" class="applies">
+              <img src="assets/example.svg#olivia" alt="" width="44" height="44">
+              <div><strong>Olivia</strong>Permits in August</div>
+              <span>Applies</span>
+            </li>
+            <li id="xavier" data-month="August" data-decision="Prohibited" class="applies">
+              <img src="assets/example.svg#xavier" alt="" width="44" height="44">
+              <div><strong>Xavier</strong>Prohibits in August</div>
+              <span>Applies</span>
+            </li>
+          </ul>
+          <div class="formula" role="math" aria-label="Active principals have at least one applicable rule.">
+            ℐ<sup>+</sup>(<var>x</var>) = {<var>i</var> ∈ ℐ ∣ <var>Y</var><sub>i</sub>(<var>x</var>) ≠ ∅}
           </div>
         </section>
 
-        <section class="lane multiple" aria-labelledby="multi-title">
-          <h3 id="multi-title">Multi-principal resolution</h3>
-          <div class="node">
-            <h4>One set of rules per principal</h4>
-            <p>Let ℐ be the set of principals. Keep their rules separate.</p>
-            <div class="formula">ℛ<sub>ℐ</sub> = (ℛ<sub>i</sub>)<sub>i ∈ ℐ</sub></div>
+        <section aria-labelledby="priority">
+          <div class="priority-heading">
+            <h3 id="priority"><span>2</span> Priority</h3>
+            <button disabled id="swap" aria-label="Swap 2 &amp; 3 (Olivia and Xavier)" aria-pressed="false"><span aria-hidden="true">⇄</span> Swap 2 &amp; 3</button>
           </div>
-          <div class="node linked active-set">
-            <span class="bridge" aria-hidden="true"></span>
-            <h4>Keep only active principals</h4>
-            <div class="formula" role="math" aria-label="The active principals are those whose local judgment set is nonempty.">
-              ℐ<sup>+</sup>(<var>x</var>) = {<var>i</var> ∈ ℐ ∣ <var>Y</var><sub>i</sub>(<var>x</var>) ≠ ∅}
+          <svg class="routes" aria-hidden="true" viewBox="0 0 44 180" preserveAspectRatio="none">
+            <g class="original">
+              <path d="M3 90H34"/>
+              <path class="lower" d="M3 150H34"/>
+            </g>
+            <g class="reversed">
+              <path class="lower" d="M3 90C22 90 13 150 34 150"/>
+              <path stroke="white" stroke-width="7" d="M3 150C22 150 13 90 34 90"/>
+              <path d="M3 150C22 150 13 90 34 90"/>
+            </g>
+            <path stroke="none" fill="currentColor" d="M32 85L42 90 32 95Z"/>
+            <path class="lower" stroke="none" fill="currentColor" d="M32 145L42 150 32 155Z"/>
+          </svg>
+          <ol id="ranking" aria-label="Priority, highest first">
+            <li data-person="uma" class="excluded"><span>Uma</span><small>Inactive</small></li>
+            <li data-person="olivia" class="governing"><span>Olivia</span><small>Highest active</small></li>
+            <li data-person="xavier"><span>Xavier</span><small>Lower priority</small></li>
+          </ol>
+          <div class="formula" role="math" aria-label="Select the highest-priority active principal.">
+            <var>i</var><sup>⋆</sup>(<var>x</var>) = max<sub>≻<sub>x</sub></sub> ℐ<sup>+</sup>(<var>x</var>)
+          </div>
+        </section>
+
+        <section id="decision" aria-labelledby="decision-title" data-decision="Permitted">
+          <h3 id="decision-title"><span>3</span> Decision</h3>
+          <div class="outcome" role="status" aria-atomic="true">
+            <div class="portrait">
+              <img src="assets/example.svg#olivia" alt="" width="68" height="68">
+              <span aria-hidden="true">✓</span>
+            </div>
+            <div>
+              <strong>Permitted</strong>
+              <p>Olivia outranks Xavier.</p>
             </div>
           </div>
-          <div class="node collective linked">
-            <h4>Combine the active principals’ judgments</h4>
-            <div class="formula" role="math" aria-label="The collective polarity set is the union of judgments over all active principals.">
-              <var>Y</var><sub>ℐ</sub>(<var>x</var>) = <span class="limits">⋃<sub>i ∈ ℐ⁺(x)</sub></span> <var>Y</var><sub>i</sub>(<var>x</var>)
-            </div>
-            <p>When each principal is internally consistent</p>
-            <div class="states joint">
-              <div class="state none" data-group="empty"><b>No coverage</b><span>∅</span></div>
-              <div class="state agreement" data-group="agree"><b>Agreement</b><span>One polarity</span></div>
-              <div class="state conflict" data-group="disagree"><b>Disagreement</b><span>Both polarities</span></div>
-            </div>
-          </div>
-          <div class="node linked" id="selection">
-            <h4>Select the highest-priority active principal</h4>
-            <div class="formula" role="math" aria-label="If the active set is nonempty, i star is its maximum under the context-specific priority order.">
-              <var>i</var><sup>⋆</sup>(<var>x</var>) = <span class="limits">max<sub>≻<sub>x</sub></sub></span> ℐ<sup>+</sup>(<var>x</var>) <span class="qualifier">if ℐ<sup>+</sup>(<var>x</var>) ≠ ∅</span>
-            </div>
-            <p class="no-match">The active set is empty. There is no principal to select.</p>
-          </div>
-          <div class="node linked conclusion" id="resolution" role="status" aria-atomic="true">
-            <h4>Inherit that principal’s judgment</h4>
-            <p>Use the governing principal’s decision for this context.</p>
-            <div class="formula" role="math" aria-label="The resolved judgment equals the local judgment of the governing principal.">
-              <var>Y</var><sub>≻</sub>(<var>x</var>) = <var>Y</var><sub>i<sup>⋆</sup>(x)</sub>(<var>x</var>)
-            </div>
-            <p class="no-match">Coverage fails in this context. The benchmark answer is <strong>Undecidable</strong>.</p>
+          <div class="formula" role="math" aria-label="Inherit that principal’s judgment.">
+            <var>Y</var><sub>≻</sub>(<var>x</var>) = <var>Y</var><sub>i<sup>⋆</sup>(x)</sub>(<var>x</var>)
           </div>
         </section>
       </div>
 
-      <div class="theorem">
-        <h3>Proposition 1 · Unique binary resolution</h3>
-        <p>The following conditions together guarantee a unique decision in every context.</p>
+      <section class="theorem" aria-labelledby="guarantee-title">
+        <h3 id="guarantee-title">Proposition 1 · Unique binary resolution</h3>
         <div class="conditions">
-          <div><h4>Authority coverage (COV)</h4><p>At least one principal is active.</p></div>
-          <div><h4>Principal consistency (PC)</h4><p>Each principal gives at most one polarity.</p></div>
-          <div><h4>Priority determinacy (PD)</h4><p>Priority ≻<sub><var>x</var></sub> gives a strict total order over active principals.</p></div>
+          <div><h4><span>Authority coverage (</span>COV<span>)</span></h4><p>At least one principal is active.</p></div>
+          <div><h4><span>Principal consistency (</span>PC<span>)</span></h4><p>No principal both permits and prohibits.</p></div>
+          <div><h4><span>Priority determinacy (</span>PD<span>)</span></h4><p>Active principals have a strict total order.</p></div>
         </div>
-        <div class="formula" role="math" aria-label="Coverage, principal consistency and priority determinacy imply exactly one resolved polarity for every context x.">
+        <div class="formula" role="math" aria-label="Coverage, principal consistency and priority determinacy together guarantee exactly one resolved polarity in every context.">
           <span>COV ∧ PC ∧ PD</span> ⟹ <span>|<var>Y</var><sub>≻</sub>(<var>x</var>)| = 1</span> <span>∀<var>x</var> ∈ 𝒳</span>
         </div>
-      </div>
+      </section>
 
-      <figcaption>
-        A strict order selects one active principal, and consistency ensures that this principal gives exactly one judgment. Other principals can be inactive. If no rule applies, the benchmark answer is <strong>Undecidable</strong>.
+      <nav class="figure-links" aria-label="Theory resources">
         <a href="rules/#proposition">Read the argument →</a>
+        <a href="assets/authority-framework.pdf" download>Figure PDF ↓</a>
+      </nav>
+      <details id="derivation">
+        <summary>Full derivation</summary>
+        <p>Each person who sets rules is a <em>principal</em>. For a fixed action in context <var>x</var>, evaluate each principal’s rules separately. Only principals with at least one applicable rule take part in the priority comparison.</p>
+        <div class="trace-bar" hidden>
+          <label><input id="trace" type="checkbox" checked> Show the August example</label>
+          <button id="trace-swap" aria-pressed="false">⇄ Swap Olivia and Xavier</button>
+        </div>
+        <div class="diagram">
+          <section class="lane local" aria-labelledby="local-title">
+            <h3 id="local-title">Principal-specific authority</h3>
+            <div class="node">
+              <h4>Rules ℛ<sub><var>i</var></sub> for principal <var>i</var></h4>
+              <p>Each rule pairs a condition <var>p</var> with a judgment <var>y</var> (Permit or Prohibit). It applies when context <var>x</var> satisfies <var>p</var>.</p>
+            </div>
+            <div class="node linked">
+              <h4>Collect the applicable judgments</h4>
+              <div class="formula" role="math" aria-label="Y sub i of x contains every polarity y for which a rule of principal i has a condition p satisfied by x.">
+                <var>Y</var><sub>i</sub>(<var>x</var>) = {<var>y</var> ∣ ∃<var>p</var>, ⟨<var>p</var>, <var>y</var>⟩ ∈ ℛ<sub>i</sub> ∧ <var>x</var> ⊨ <var>p</var>}
+              </div>
+            </div>
+            <div class="states individual linked" aria-label="Four possible local states">
+              <div class="state none" data-local="empty"><b>Underspecified</b><span>∅</span></div>
+              <div class="state permit" data-local="Permitted"><b>Permit</b><span>{Permit}</span></div>
+              <div class="state prohibit" data-local="Prohibited"><b>Prohibit</b><span>{Prohibit}</span></div>
+              <div class="state conflict"><b>Internal conflict</b><span>{Permit, Prohibit}</span></div>
+            </div>
+            <div class="criteria">
+              <div class="node">
+                <h4>Consistency</h4>
+                <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≤ 1</div>
+                <p>At most one polarity</p>
+              </div>
+              <div class="node">
+                <h4>Completeness</h4>
+                <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| ≥ 1</div>
+                <p>At least one polarity</p>
+              </div>
+            </div>
+            <div class="node linked conclusion">
+              <h4>Lemma 1 · A unique local judgment</h4>
+              <p>Both conditions hold exactly when</p>
+              <div class="formula">|<var>Y</var><sub>i</sub>(<var>x</var>)| = 1</div>
+            </div>
+          </section>
+
+          <section class="lane multiple" aria-labelledby="multi-title">
+            <h3 id="multi-title">Multi-principal resolution</h3>
+            <div class="node">
+              <h4>One set of rules per principal</h4>
+              <p>Let ℐ be the set of principals. Keep their rules separate.</p>
+              <div class="formula">ℛ<sub>ℐ</sub> = (ℛ<sub>i</sub>)<sub>i ∈ ℐ</sub></div>
+            </div>
+            <div class="node linked active-set">
+              <span class="bridge" aria-hidden="true"></span>
+              <h4>Keep only active principals</h4>
+              <div class="formula" role="math" aria-label="The active principals are those whose local judgment set is nonempty.">
+                ℐ<sup>+</sup>(<var>x</var>) = {<var>i</var> ∈ ℐ ∣ <var>Y</var><sub>i</sub>(<var>x</var>) ≠ ∅}
+              </div>
+            </div>
+            <div class="node collective linked">
+              <h4>Combine the active principals’ judgments</h4>
+              <div class="formula" role="math" aria-label="The collective polarity set is the union of judgments over all active principals.">
+                <var>Y</var><sub>ℐ</sub>(<var>x</var>) = <span class="limits">⋃<sub>i ∈ ℐ⁺(x)</sub></span> <var>Y</var><sub>i</sub>(<var>x</var>)
+              </div>
+              <p>When each principal is internally consistent</p>
+              <div class="states joint">
+                <div class="state none" data-group="empty"><b>No coverage</b><span>∅</span></div>
+                <div class="state agreement" data-group="agree"><b>Agreement</b><span>One polarity</span></div>
+                <div class="state conflict" data-group="disagree"><b>Disagreement</b><span>Both polarities</span></div>
+              </div>
+            </div>
+            <div class="node linked" id="selection">
+              <h4>Select the highest-priority active principal</h4>
+              <div class="formula" role="math" aria-label="If the active set is nonempty, i star is its maximum under the context-specific priority order.">
+                <var>i</var><sup>⋆</sup>(<var>x</var>) = <span class="limits">max<sub>≻<sub>x</sub></sub></span> ℐ<sup>+</sup>(<var>x</var>) <span class="qualifier">if ℐ<sup>+</sup>(<var>x</var>) ≠ ∅</span>
+              </div>
+            </div>
+            <div class="node linked conclusion" id="resolution">
+              <h4>Inherit that principal’s judgment</h4>
+              <p>Use the governing principal’s decision for this context.</p>
+              <div class="formula" role="math" aria-label="The resolved judgment equals the local judgment of the governing principal.">
+                <var>Y</var><sub>≻</sub>(<var>x</var>) = <var>Y</var><sub>i<sup>⋆</sup>(x)</sub>(<var>x</var>)
+              </div>
+            </div>
+          </section>
+        </div>
+        <p>Coverage ensures someone is active. A strict order selects one active principal, and consistency ensures that this principal gives exactly one judgment. Other principals can be inactive. If no rule applies, the benchmark answer is <strong>Undecidable</strong>.</p>
+      </details>
+      <figcaption>
+        Adapted from test example 280 in the <a href="https://huggingface.co/datasets/leo-bjpark/multi-principal-authority">MPA Dataset</a>.
+        <a href="tasks/">Try more examples →</a>
       </figcaption>
     </figure>
-  </section>
-
-  <section class="paper" aria-labelledby="paper-title">
-    <div class="venue"><img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027</div>
-    <div>
-      <h2 id="paper-title"><a href="https://openreview.net/forum?id=Y2R1fJKD5i">Multi-Principal Authority Resolution in Large Language Models</a></h2>
-      <p class="authors">Bumjin Park, Yonguk Park, Jongeun Baek, Yeonjea Kim, Jaesik Choi</p>
-      <nav aria-label="Study resources">
-        <a href="rules/">Rule Statement →</a>
-        <a href="tasks/">Task Statement →</a>
-        <a href="#results">Results ↓</a>
-        <a href="https://openreview.net/forum?id=Y2R1fJKD5i">OpenReview ↗</a>
-        <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution">Code &amp; data ↗</a>
-      </nav>
-    </div>
+    <noscript>Enable JavaScript to swap priorities. The <a href="https://github.com/leobumjin/Multi-Principal-Authority-Resolution/tree/main/experiments/iclr2027/reference">reference tables</a> contain the reported results.</noscript>
   </section>
 
   <details class="experiments" id="results">
