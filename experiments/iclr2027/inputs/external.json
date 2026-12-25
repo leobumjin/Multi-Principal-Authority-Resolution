@@ -1,0 +1,18 @@
+{
+  "orgaccess": {
+    "repository": "https://github.com/respailab/orgaccess",
+    "commit": "c65ef95f7a8821098906012c4236a4fcd8144f9b",
+    "files": {
+      "data/easy-00000-of-00001.parquet": "e61b2d2a211e61afe1478e9511eee938ae86245453aa7897fbafa3b2da8ddeb3",
+      "data/hard-00000-of-00001.parquet": "8621f76f21cc097d33753d2c3062328f385e5234a33d4af892ecb13955912fd4",
+      "data/medium-00000-of-00001.parquet": "465e9a2a33ac858b70e8871b3ba12236f7ba3899509ba91670b07b83428ce5d7"
+    }
+  },
+  "muses": {
+    "repository": "https://github.com/Kordi-Lab/Multi-User-LLM-Agent",
+    "commit": "23f3c3f2e34bad7abd2b65812820ed861d6973e4",
+    "files": {
+      "data/scenarios/shared_llm_queue/queue_testset_2_20.jsonl": "be411d86d75e6cc85f309778e25a7b591ac5d361f24db2788d70faa0d5472be9"
+    }
+  }
+}

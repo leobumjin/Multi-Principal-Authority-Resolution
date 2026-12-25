@@ -1,0 +1,9 @@
+method,GPT-4o-mini,GPT-5.2,Claude-Haiku-4.5,Claude-Sonnet-4.5,Gemini-3.5-Flash-Lite,Gemini-3.5-Flash
+Minimal,59.3,94.6,NA,NA,90.9,99.4
+FindBest,76.1,97.6,NA,NA,96.0,99.6
+Minimal+CoT,77.4,99.7,98.0,100.0,98.6,100.0
+FindBest+CoT,77.9,99.9,99.7,100.0,100.0,100.0
+PU-One,76.7,99.9,98.4,96.3,85.1,99.1
+PU-Two,87.7,100.0,98.9,99.9,98.6,100.0
+UP-One,71.4,100.0,NA,NA,NA,NA
+UP-Two,79.1,99.9,NA,NA,NA,NA

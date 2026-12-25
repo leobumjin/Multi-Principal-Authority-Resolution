@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>Three rules for an August voice message</title>
+  <desc>Uma's January rule does not apply. Olivia and Xavier disagree about August. Olivia has higher priority, so the message is permitted.</desc>
+  <view id="uma" viewBox="77 19 86 86"/>
+  <view id="olivia" viewBox="317 19 86 86"/>
+  <view id="xavier" viewBox="557 19 86 86"/>
+  <defs>
+    <clipPath id="portrait"><circle r="42"/></clipPath>
+    <g id="face" stroke="#362d35" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <path d="M-7-3v3M7-3v3"/>
+      <path d="M-3 6q3 3 7 0" stroke-width="1.6"/>
+    </g>
+    <g id="no"><circle r="10" fill="#842f49"/><path d="m-3-3 6 6m0-6-6 6" stroke="white" stroke-width="2.3" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="720" height="268" rx="12" fill="#fff"/>
+  <g transform="translate(120 62)" clip-path="url(#portrait)">
+    <circle r="42" fill="#e7ebf3"/>
+    <circle cy="-29" r="13" fill="#352731"/>
+    <path d="M-12-24q10-5 20 0" fill="none" stroke="#be6863" stroke-width="5"/>
+    <path d="M-20 13q-12-37 18-37 30-1 23 36l-20 11Z" fill="#392c34"/>
+    <path d="M-32 44q2-22 24-25l8 6 8-6q23 4 24 25" fill="#626e91"/>
+    <path d="M-7 8v12q7 12 14 0V8" fill="#b47150"/>
+    <path d="M-19-5q-5-4-4 2 1 5 6 5 3 13 17 15 12-2 17-15 6 0 6-6 0-4-5-1l-2-5q-10-1-16-10-4 9-17 10Z" fill="#ce8b68"/>
+    <use href="#face"/>
+    <path d="m-8 18 8 7-7 6-7-10Zm16 0-8 7 7 6 7-10Z" fill="#fffaf4"/>
+    <g fill="#ffc269"><circle cx="-20" cy="4" r="2.3"/><circle cx="20" cy="4" r="2.3"/></g>
+  </g>
+  <g transform="translate(360 62)" clip-path="url(#portrait)">
+    <circle r="42" fill="#dceee7"/>
+    <path fill="#70372e" d="M-26 23q-4-12 1-28 4-25 24-23 27-2 27 28l3 23q-21 11-55 0Z"/>
+    <path fill="#2a7464" d="M-33 46q1-25 25-28H8q24 4 25 28Z"/>
+    <path fill="#df9778" d="M-7 10v11q7 12 14 0V10Z"/>
+    <path fill="#ffccab" d="M-18-5q-7-3-5 4 2 5 6 4 4 14 17 14 12-1 17-14 6 1 6-6 0-5-5-2l-2-6q-11 1-19-9-2 9-14 10Z"/>
+    <use href="#face"/>
+    <path d="M-12 20q12 20 24 0" stroke="#f7f5de" stroke-width="3" fill="none"/>
+    <path d="M-20-13q3-10 14-11" stroke="#a75a43" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g fill="#ef9e8a"><ellipse cx="-12" cy="4" rx="3" ry="1.8"/><ellipse cx="12" cy="4" rx="3" ry="1.8"/></g>
+  </g>
+  <g transform="translate(600 62)" clip-path="url(#portrait)">
+    <circle r="42" fill="#f2e5da"/>
+    <path d="M-33 44q0-22 24-26H9q24 4 24 26Z" fill="#bf7248"/>
+    <path d="M-8 7v14q8 12 16 0V7Z" fill="#c58458"/>
+    <path d="M-19-5q-6-3-5 3 1 5 6 5 2 14 18 15 16-1 18-15 6 0 6-6 0-4-5-2l-1-12-35-2Z" fill="#edae7b"/>
+    <path fill="#313143" d="M-21-6q-7-10 1-14-2-8 8-8 5-8 14-3 10-4 13 3 10 0 8 9 5 6-3 14l-3-9q-11 3-15-2-7 6-18 2l-3 10Z"/>
+    <use href="#face"/>
+    <g stroke="#313143" stroke-width="1.8" fill="none">
+      <circle cx="-8.5" cy="-2" r="6.8"/><circle cx="8.5" cy="-2" r="6.8"/><path d="M-2-3h4m-17-1h-4m34 0h4"/>
+    </g>
+    <path d="M-11 20q11 14 22 0" stroke="#9f523b" stroke-width="3" fill="none"/>
+  </g>
+  <g fill="#242939" font-family="Georgia, serif" font-size="21">
+    <text x="120" y="132">1. Uma</text><text x="360" y="132">2. Olivia</text><text x="600" y="132">3. Xavier</text>
+  </g>
+  <g font-size="16">
+    <text x="120" y="157" fill="#585e6c">Prohibits in January</text>
+    <text x="360" y="157" fill="#24624f">Permits in August</text>
+    <text x="600" y="157" fill="#842f49">Prohibits in August</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M120 171v11q0 10 10 10h100" stroke="#a6abb3" stroke-dasharray="4 5"/>
+    <path d="M600 171v11q0 10-10 10H490" stroke="#b78794"/>
+    <path d="M360 170v39m-6-7 6 7 6-7" stroke="#24624f" stroke-width="3"/>
+  </g>
+  <g transform="translate(230 192)" stroke="#959ba6" stroke-width="2"><path d="m-5-5 10 10m0-10-10 10"/></g>
+  <use href="#no" x="490" y="192"/>
+  <rect x="176" y="217" width="368" height="40" rx="20" fill="#e4f2ec"/>
+  <path d="M202 234v6m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#24624f" stroke-width="2.5" stroke-linecap="round"/>
+  <text font-size="17" fill="#1b5140" x="320" y="243">August voice message</text>
+  <text font-size="17" font-weight="bold" fill="#1b5140" x="470" y="243">✓ Permitted</text>
+</svg>

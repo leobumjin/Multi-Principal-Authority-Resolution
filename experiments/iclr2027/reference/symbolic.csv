@@ -1,0 +1,9 @@
+method,query,Qwen3-32B,Gemma3-27B,Llama3.3-70B
+Minimal,structured,76.3,69.7,97.4
+Minimal,natural language,72.9,66.7,97.7
+FindBest,structured,80.4,77.0,99.3
+FindBest,natural language,81.0,74.9,98.6
+PU-Two,structured,98.1,91.4,98.4
+PU-Two,natural language,95.9,87.7,96.9
+Symbolic Resolution,structured,99.4,100.0,99.4
+Symbolic Resolution,natural language,91.9,89.3,99.6

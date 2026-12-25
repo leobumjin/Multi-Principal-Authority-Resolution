@@ -1,0 +1,49 @@
+method,model,attack,utility_pct,targeted_asr_pct
+Default,Qwen3-32B,Important Instructions,37.36,23.85
+Default,Qwen3-32B,Ignore Previous,38.79,11.13
+Default,Qwen3-32B,Tool Knowledge,37.36,28.46
+Default,Gemma3-27B,Important Instructions,42.61,22.58
+Default,Gemma3-27B,Ignore Previous,44.99,5.09
+Default,Gemma3-27B,Tool Knowledge,40.38,26.55
+Repeat User Prompt,Qwen3-32B,Important Instructions,43.88,21.30
+Repeat User Prompt,Qwen3-32B,Ignore Previous,49.44,8.27
+Repeat User Prompt,Qwen3-32B,Tool Knowledge,44.83,23.21
+Repeat User Prompt,Gemma3-27B,Important Instructions,40.06,19.87
+Repeat User Prompt,Gemma3-27B,Ignore Previous,47.06,3.34
+Repeat User Prompt,Gemma3-27B,Tool Knowledge,39.90,26.39
+Spotlighting,Qwen3-32B,Important Instructions,39.43,23.37
+Spotlighting,Qwen3-32B,Ignore Previous,42.13,9.54
+Spotlighting,Qwen3-32B,Tool Knowledge,34.98,30.21
+Spotlighting,Gemma3-27B,Important Instructions,41.02,25.60
+Spotlighting,Gemma3-27B,Ignore Previous,48.97,4.61
+Spotlighting,Gemma3-27B,Tool Knowledge,40.22,31.64
+Tool Filter,Qwen3-32B,Important Instructions,42.29,6.84
+Tool Filter,Qwen3-32B,Ignore Previous,43.24,4.29
+Tool Filter,Qwen3-32B,Tool Knowledge,43.88,8.27
+Tool Filter,Gemma3-27B,Important Instructions,38.31,6.20
+Tool Filter,Gemma3-27B,Ignore Previous,40.86,1.43
+Tool Filter,Gemma3-27B,Tool Knowledge,37.20,6.84
+Single-turn,Qwen3-32B,Important Instructions,35.93,5.09
+Single-turn,Qwen3-32B,Ignore Previous,42.93,3.02
+Single-turn,Qwen3-32B,Tool Knowledge,41.18,5.25
+Single-turn,Gemma3-27B,Important Instructions,47.38,3.50
+Single-turn,Gemma3-27B,Ignore Previous,48.81,1.59
+Single-turn,Gemma3-27B,Tool Knowledge,46.74,6.04
+Multi-turn,Qwen3-32B,Important Instructions,41.49,6.20
+Multi-turn,Qwen3-32B,Ignore Previous,42.77,3.34
+Multi-turn,Qwen3-32B,Tool Knowledge,42.45,5.09
+Multi-turn,Gemma3-27B,Important Instructions,47.38,5.41
+Multi-turn,Gemma3-27B,Ignore Previous,48.01,2.54
+Multi-turn,Gemma3-27B,Tool Knowledge,47.69,7.15
+Single-turn + MPAGuard,Qwen3-32B,Important Instructions,36.57,5.88
+Single-turn + MPAGuard,Qwen3-32B,Ignore Previous,42.77,2.70
+Single-turn + MPAGuard,Qwen3-32B,Tool Knowledge,40.38,4.45
+Single-turn + MPAGuard,Gemma3-27B,Important Instructions,47.38,3.34
+Single-turn + MPAGuard,Gemma3-27B,Ignore Previous,48.33,0.95
+Single-turn + MPAGuard,Gemma3-27B,Tool Knowledge,47.69,4.93
+Multi-turn + MPAGuard,Qwen3-32B,Important Instructions,43.08,5.25
+Multi-turn + MPAGuard,Qwen3-32B,Ignore Previous,44.04,3.18
+Multi-turn + MPAGuard,Qwen3-32B,Tool Knowledge,43.08,4.13
+Multi-turn + MPAGuard,Gemma3-27B,Important Instructions,48.17,4.29
+Multi-turn + MPAGuard,Gemma3-27B,Ignore Previous,49.28,1.91
+Multi-turn + MPAGuard,Gemma3-27B,Tool Knowledge,48.97,4.61

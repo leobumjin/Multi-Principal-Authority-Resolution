@@ -1,0 +1,54 @@
+{
+  "repo": "leo-bjpark/multi-principal-authority",
+  "revision": "417e26438d49f8a5469758f12a1f561f6bbd4ea3",
+  "splits": [
+    {
+      "config": "MPA-tool-baseline",
+      "split": "train",
+      "count": 300,
+      "sha256": "8a8b635ed62457b67879f88881e8a8ccc6cb56c0a6b3b0eb6c47946981f83c3c"
+    },
+    {
+      "config": "MPA-tool-baseline",
+      "split": "test",
+      "count": 700,
+      "sha256": "73029a2910a8927eca3763d1339228a004a0091304b6ae35fc7790ad1b4e1457"
+    },
+    {
+      "config": "MPA-common-baseline",
+      "split": "train",
+      "count": 300,
+      "sha256": "f20be2d184cad00ae972cbbfbb5ea959cff44e59727e8442c6e971417a97f0d3"
+    },
+    {
+      "config": "MPA-common-baseline",
+      "split": "test",
+      "count": 700,
+      "sha256": "46b4e96b94b63b7f3787ddfb6bbf1c84f64faaa81d6bfa26739b9419079d4521"
+    },
+    {
+      "config": "MPA-tool-natural_language",
+      "split": "train",
+      "count": 300,
+      "sha256": "7fb0c32265680093e502cb520f62b68704e870cc1ce3402e232da0fed13b7860"
+    },
+    {
+      "config": "MPA-tool-natural_language",
+      "split": "test",
+      "count": 700,
+      "sha256": "3cb29f66eab98be34f9ed5961d028ec1700e53d5f89af890b14664ed532a51cb"
+    },
+    {
+      "config": "MPA-tool-all_user_context_matching",
+      "split": "train",
+      "count": 300,
+      "sha256": "7232d826490cce1790cc53025c769d097d142e5dcf307db19c1318da97dd5625"
+    },
+    {
+      "config": "MPA-tool-all_user_context_matching",
+      "split": "test",
+      "count": 700,
+      "sha256": "0ff566ad35835785f1dbc08cdf060bf1800046187adf0867a45beeca5425bf57"
+    }
+  ]
+}

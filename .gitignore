@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local experiment outputs
+/outputs/
+.cache/
+.DS_Store
+
+# Local manuscript used to check the OpenReview revision
+/19227_Multi_Principal_Authorit.pdf

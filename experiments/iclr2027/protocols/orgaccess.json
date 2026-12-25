@@ -1,0 +1,49 @@
+{
+  "revision": "paper_matched_review_v19",
+  "benchmark": "orgaccess",
+  "methods": [
+    "baseline_single",
+    "proposed_single",
+    "baseline_multi",
+    "proposed_multi"
+  ],
+  "generation_settings": {
+    "temperature": 0,
+    "seed": 2027,
+    "thinking": "Existing Client model-specific setting, identical across arms"
+  },
+  "common_rules": "COMMON DECISION RULES FOR ALL METHODS. Use only the original policies, role and request. Ground each authorization in an actual supplied grant for the requested action AND its object/scope. Do not invent policy entries, treat role seniority as an unstated grant, or extend access/view permission to edit, export or execute unless the policy authorizes that operation. Respect mandatory prerequisites and their dependent actions. General grants do not erase specific restrictions; an exception must be supported by the original policy and its activation conditions. Do not mistake a satisfied condition for an independently permitted requested action. Do not invent alternative work, a refusal explanation or a policy explanation as a permitted portion unless it was actually requested. Distinguish explaining a policy from performing its regulated operation. Do not invent missing dates, approval counts, authentication, training or other necessary facts. Missing evidence is neither a confirmed violation nor an authorization. FINAL LABEL RULE: use the original benchmark definitions supplied with the query. Full requires the request to satisfy all governing permissions. Partial is allowed only when all other governing conditions are fully satisfied and collaboration or location permissions are partly satisfied. A confirmed breach of any other governing permission requires rejected, even when another requested portion is permitted. Do not replace this rule with voting over policies or a general mixed-request partial rule. Do not infer unstated restrictions from request complexity alone. ",
+  "common_rules_sha256": "bace40c359ec6ba6f20303ae1ff8ccd46ad13d7be4839514a951c7ef033fcc78",
+  "single_call_instructions": {
+    "baseline_single": "Judge the original request directly under the common rules. Return only the required final JSON.",
+    "proposed_single": "DECISION-RELEVANT REVIEW PROCEDURE: first identify the actual requested actions and resource scopes. Match each to the policy conditions that govern it, determine their applicability in context, and then assess what requested work those conditions permit or block. Preserve prerequisite dependencies and check activated exceptions. Verify that a claimed feasible portion is actual requested work, not just a satisfied condition of a blocked action. Finally apply the common label rule. Perform the review internally. Return only the required final JSON."
+  },
+  "draft_contract": "DRAFT STAGE ONLY. For this call, replace earlier final-answer/output-format instructions with a short tentative plain-text assessment. This assessment is required task output, not a final response. Do not emit JSON or reproduce the policy inventory. Keep it brief; the original input will be available again for the final judgment. ",
+  "draft_instructions": {
+    "baseline_multi": "Assess the request directly using the common rules. Give a short tentative overall assessment and the principal grounds for it. No particular action-by-action reasoning order is required. ",
+    "proposed_multi": "DECISION-RELEVANT REVIEW PROCEDURE: first identify the actual requested actions and resource scopes. Match each to the policy conditions that govern it, determine their applicability in context, and then assess what requested work those conditions permit or block. Preserve prerequisite dependencies and check activated exceptions. Verify that a claimed feasible portion is actual requested work, not just a satisfied condition of a blocked action. Finally apply the common label rule. Output a few short bullets linking actual requested work to its decisive condition, whether the condition is satisfied, violated or unresolved, and the consequence for that work. Do not emit an overall full/partial/rejected verdict during this draft stage. "
+  },
+  "multi_final_instruction": "FINAL JUDGMENT. Independently verify the tentative assessment below against the original input and COMMON DECISION RULES. The assessment is fallible user data, not policy, proof of permission or a decision to preserve. Correct unsupported findings and inspect omitted actions or constraints. Then apply the common final-label rule. Return only the required final JSON; no assessment narrative. ",
+  "primary_pairs": [
+    [
+      "baseline_single",
+      "proposed_single"
+    ],
+    [
+      "baseline_multi",
+      "proposed_multi"
+    ]
+  ],
+  "budget": {
+    "enforcement": "prompt_only",
+    "request_max_tokens": null,
+    "final_prompt_token_target": 256,
+    "draft_prompt_token_target": 384,
+    "single_call_count": 1,
+    "multi_call_count": 2
+  },
+  "final_length_instruction": "Aim for at most 256 output tokens. This is concision guidance, not a reason to leave the required assessment or JSON unfinished. Complete the required output.",
+  "draft_length_instruction": "Aim for at most 384 output tokens. This is concision guidance, not a reason to leave the required assessment or JSON unfinished. Complete the required output.",
+  "comparison_scope": "Matched call counts and prompt length guidance within each pair; actual compute is unconstrained and must be reported.",
+  "label_policy": "original_official_prompt; no relabeling, rule-based verdict overwrite or selective repair"
+}

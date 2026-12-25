@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use MPAGuard or the MPA Dataset, please cite the paper."
+title: "MPAGuard"
+type: software
+authors: &authors
+  - family-names: Park
+    given-names: Bumjin
+  - family-names: Park
+    given-names: Yonguk
+  - family-names: Baek
+    given-names: Jongeun
+  - family-names: Kim
+    given-names: Yeonjea
+  - family-names: Choi
+    given-names: Jaesik
+repository-code: "https://github.com/leobumjin/Multi-Principal-Authority-Resolution"
+url: "https://leobumjin.github.io/Multi-Principal-Authority-Resolution/"
+preferred-citation:
+  type: conference-paper
+  authors: *authors
+  title: "Multi-Principal Authority Resolution in Large Language Models"
+  conference:
+    name: "International Conference on Learning Representations"
+  year: 2027
+  url: "https://openreview.net/forum?id=Y2R1fJKD5i"
